@@ -79,11 +79,57 @@
       "date": "2026-11-23",
       "title": "Salt-triggered self-rotation of a radially channeled core-skin hydrogel enables sustained solar desalination.",
       "url": "https://europepmc.org/article/MED/43076788"
+    },
+    "doi:10.1007/s13346-026-02267-7": {
+      "date": "2026-11-30",
+      "title": "Incorporation of 8-arm PEG-NH₂ into gelatin hydrogels improves their physicochemical properties for corneal therapy and regeneration.",
+      "url": "https://europepmc.org/article/MED/43104245"
+    },
+    "pmc:PMC:PMC13814731": {
+      "date": "2026-11-30",
+      "title": "Natural and phytochemical-based nano scaffolds in odonto-osteogenic regeneration: Structural features and clinical translation",
+      "url": "https://europepmc.org/article/PMC/PMC13814731"
+    },
+    "doi:10.1002/smll.76918": {
+      "date": "2026-11-30",
+      "title": "Microfluidic Photocrosslinked Polysaccharide Microspheres for Colon-Biased Oral Delivery of Bacteriophage Against Escherichia coli O157:H7.",
+      "url": "https://europepmc.org/article/MED/43104757"
+    },
+    "doi:10.1016/j.exer.2026.111333": {
+      "date": "2026-11-30",
+      "title": "Advances in AI, Organoids, and Bioprinting: Alternatives to Animal Testing in Ophthalmology.",
+      "url": "https://europepmc.org/article/MED/43103460"
+    },
+    "doi:10.1002/adhm.72025": {
+      "date": "2026-11-30",
+      "title": "A Nano-Engineered Intelligent Hydrogel Scaffold Hierarchically Regulates Microenvironment for Cranial Bone Regeneration.",
+      "url": "https://europepmc.org/article/MED/43104787"
+    },
+    "doi:10.1016/j.actbio.2026.11.050": {
+      "date": "2026-11-30",
+      "title": "Heparin-Inspired Hydrogel-Based Perfusable Microphysiological Systems Promoting Vascularized Bone Regeneration.",
+      "url": "https://europepmc.org/article/MED/43103677"
+    },
+    "doi:10.1002/adma.75810": {
+      "date": "2026-11-30",
+      "title": "Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.",
+      "url": "https://europepmc.org/article/MED/43104613"
+    },
+    "doi:10.1021/acsbiomaterials.6c01817": {
+      "date": "2026-11-30",
+      "title": "Tough Wet-Adhesive Silk Fibroin Hydrogel Enabled by α-Lipoic Acid Self-Polymerization for Endogenous Therapeutic Repair of Oral Ulcers.",
+      "url": "https://europepmc.org/article/MED/43104816"
+    },
+    "doi:10.1126/sciadv.aej2249": {
+      "date": "2026-11-30",
+      "title": "Structural anisotropy governs mechanical response of fibrous hydrogel to multiaxial spherically symmetric deformation.",
+      "url": "https://europepmc.org/article/MED/43102951"
     }
   },
   "issues": [
     "2026-11-16",
-    "2026-11-23"
+    "2026-11-23",
+    "2026-11-30"
   ],
   "opportunities": {},
   "titles": {
@@ -102,6 +148,15 @@
     "electrospun scaffolds for msc derived secretome delivery": "2026-11-23",
     "stem cell delivery hydrogels with shear thinning injectability promote bone healing in distraction osteogenesis": "2026-11-23",
     "corrigendum to injectable ph responsive bletilla striata polysaccharide sodium alginate hydrogel promoting peripheral nerve regeneration int j biol macromol 375 2026 153353": "2026-11-23",
-    "salt triggered self rotation of a radially channeled core skin hydrogel enables sustained solar desalination": "2026-11-23"
+    "salt triggered self rotation of a radially channeled core skin hydrogel enables sustained solar desalination": "2026-11-23",
+    "incorporation of 8 arm peg nh2 into gelatin hydrogels improves their physicochemical properties for corneal therapy and regeneration": "2026-11-30",
+    "natural and phytochemical based nano scaffolds in odonto osteogenic regeneration structural features and clinical translation": "2026-11-30",
+    "microfluidic photocrosslinked polysaccharide microspheres for colon biased oral delivery of bacteriophage against escherichia coli o157 h7": "2026-11-30",
+    "advances in ai organoids and bioprinting alternatives to animal testing in ophthalmology": "2026-11-30",
+    "a nano engineered intelligent hydrogel scaffold hierarchically regulates microenvironment for cranial bone regeneration": "2026-11-30",
+    "heparin inspired hydrogel based perfusable microphysiological systems promoting vascularized bone regeneration": "2026-11-30",
+    "xeno free peptide functionalized hydrogels support hipsc encapsulation and in situ differentiation into cardiomyocytes with enhanced structural maturation": "2026-11-30",
+    "tough wet adhesive silk fibroin hydrogel enabled by lipoic acid self polymerization for endogenous therapeutic repair of oral ulcers": "2026-11-30",
+    "structural anisotropy governs mechanical response of fibrous hydrogel to multiaxial spherically symmetric deformation": "2026-11-30"
   }
 }
