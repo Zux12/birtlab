@@ -45,5 +45,25 @@
       "journal": "Biofabrication",
       "image": "image-segmentation"
     }
+  ],
+  "2026-12-03": [
+    {
+      "pmid": "43025681",
+      "published": "2026-11-13",
+      "topic": "Islet transplants",
+      "headline": "Closer pores help protect transplanted insulin-making cells",
+      "summary": "In mice, less scar tissue formed inside printed scaffolds when the pores were closer together. In diabetic rats, donor insulin-making cells were rejected less often in the redesigned scaffolds than in conventional ones.",
+      "journal": "Acta Biomaterialia",
+      "image": "scaffold-volume"
+    },
+    {
+      "pmid": "43045960",
+      "published": "2026-11-17",
+      "topic": "Nerve repair",
+      "headline": "A gel helps an injured nerve carry signals again",
+      "summary": "Researchers tested a gel that slowly releases a growth factor after a local anaesthetic injured the sciatic nerve in animals. Nerves carried signals better with the gel than with the same growth factor given on its own.",
+      "journal": "Advanced Healthcare Materials",
+      "image": "tissue-volume"
+    }
   ]
 }
