@@ -65,5 +65,25 @@
       "journal": "Advanced Healthcare Materials",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-04": [
+    {
+      "pmid": "43085173",
+      "published": "2026-11-21",
+      "topic": "Tendon repair",
+      "headline": "A two-sided patch helps tendon reattach to bone",
+      "summary": "Researchers repaired rotator cuff injuries in rats with a patch that had different fibres on its tendon and bone sides. After ten weeks, the patch group had better aligned collagen and a higher proportion of bone at the repair site than the control group.",
+      "journal": "Biomaterials",
+      "image": "porous-bone"
+    },
+    {
+      "pmid": "43038660",
+      "published": "2026-11-16",
+      "topic": "Tumour models",
+      "headline": "Printing mini-tumours reveals drug resistance hidden by averages",
+      "summary": "Researchers used an inkjet printer to place individual pancreatic cancer cells and grew more than 600 miniature tumours in the lab. Testing them individually revealed some that resisted chemotherapy even when the average response for their group masked that resistance.",
+      "journal": "Biofabrication",
+      "image": "cell-tracking"
+    }
   ]
 }
