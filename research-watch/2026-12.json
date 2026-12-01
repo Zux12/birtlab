@@ -85,5 +85,32 @@
       "journal": "Biofabrication",
       "image": "cell-tracking"
     }
+  ],
+  "2026-12-05": [
+    {
+      "pmid": "43063268",
+      "published": "2026-11-20",
+      "topic": "Retinal imaging",
+      "headline": "Tracking transplanted retinal cells in a living eye",
+      "summary": "Researchers tracked labelled human retinal cells in rabbit eyes for two weeks after transplantation. When a laser stressed part of the graft, the imaging signal changed in that area, helping the team distinguish damaged cells from healthier neighbours.",
+      "journal": "Science Advances",
+      "figure": {
+        "alt": "Photoacoustic image of labelled transplanted cells in blue against retinal blood vessels in red in a rabbit eye",
+        "credit": "Park et al., 2026, Fig. 7B (cropped to day 4 before laser exposure)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13787465/#F7",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "image-segmentation"
+    },
+    {
+      "pmid": "43057348",
+      "published": "2026-11-19",
+      "topic": "Plant bioprinting",
+      "headline": "Pores help printed carrot cells grow more evenly",
+      "summary": "Researchers printed carrot cells in gels with and without pores and compared their growth in the lab. In the porous gels, the cells grew more evenly and accumulated more carotenoids, the pigments that give carrots their colour.",
+      "journal": "International Journal of Biological Macromolecules",
+      "image": "print-nozzle"
+    }
   ]
 }
