@@ -112,5 +112,32 @@
       "journal": "International Journal of Biological Macromolecules",
       "image": "print-nozzle"
     }
+  ],
+  "2026-12-06": [
+    {
+      "pmid": "43010616",
+      "published": "2026-11-10",
+      "topic": "Corneal repair",
+      "headline": "A clear gel seals corneal injuries without stitches",
+      "summary": "Researchers filled partial-depth corneal wounds in rabbits with an adhesive gel. Compared with untreated wounds, the treated corneas regained a clearer surface and showed less inflammation as they healed.",
+      "journal": "ACS Applied Bio Materials",
+      "image": "hydrogel-dressing"
+    },
+    {
+      "pmid": "43093242",
+      "published": "2026-11-20",
+      "topic": "Bone scaffolds",
+      "headline": "A porous scaffold gives bone marrow cells room to grow",
+      "summary": "Researchers made a polymer scaffold with connected pores of two sizes. In lab tests, rat bone marrow cells attached and multiplied over five days, and a separate three-week test showed bone-like mineral forming on the scaffold.",
+      "journal": "Polymers",
+      "figure": {
+        "alt": "Electron micrograph showing large cavities and smaller openings in the walls of a porous polymer scaffold",
+        "credit": "Liao et al., 2026, Fig. 3b (cropped)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13807329/#polymers-18-02913-f003",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "porous-bone"
+    }
   ]
 }
