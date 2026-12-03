@@ -139,5 +139,32 @@
       },
       "image": "porous-bone"
     }
+  ],
+  "2026-12-07": [
+    {
+      "pmid": "43066995",
+      "published": "2026-11-19",
+      "topic": "Cartilage engineering",
+      "headline": "Changing the gel helps cartilage-forming cells survive",
+      "summary": "Researchers grew human cartilage-forming cells in alginate gels in the lab. After seven days, the proportion of cells still alive was twice as high in a gel containing two short protein fragments as in plain alginate.",
+      "journal": "Biomaterials Advances",
+      "figure": {
+        "alt": "Green clusters of living cartilage-forming cells among scattered red-stained dead cells in a gel after seven days",
+        "credit": "Vieri et al., 2026, Fig. 5D (cropped to day 7, HAVDI/RGD gel)",
+        "source": "https://eprints.gla.ac.uk/398386/2/398386.pdf#page=9",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "cartilage-layers"
+    },
+    {
+      "pmid": "43063938",
+      "published": "2026-11-18",
+      "topic": "Heart tissue models",
+      "headline": "Growing heart muscle with the nerves that help control it",
+      "summary": "Researchers grew human heart muscle and nerve cells together in the lab. When oxygen ran low, the model showed signs of heart injury, including cell death, and the beta blocker propranolol reduced the damage.",
+      "journal": "Cell Stem Cell",
+      "image": "tissue-volume"
+    }
   ]
 }
