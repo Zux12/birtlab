@@ -166,5 +166,25 @@
       "journal": "Cell Stem Cell",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-08": [
+    {
+      "pmid": "43098386",
+      "published": "2026-11-26",
+      "topic": "Vascular grafts",
+      "headline": "Woven grafts keep blood flowing in sheep arteries",
+      "summary": "Researchers replaced a short section of neck artery in sheep with a tube woven from material made by sheep skin cells. Four weeks later, blood still flowed through every graft, and new tissue lined part of each end.",
+      "journal": "Acta Biomaterialia",
+      "image": "chip-flow"
+    },
+    {
+      "pmid": "43085349",
+      "published": "2026-11-25",
+      "topic": "Kidney tissue models",
+      "headline": "Sugar supply shapes how lab-grown kidney tubes develop",
+      "summary": "Researchers grew miniature kidney models from human stem cells in different nutrient mixtures. The tiny tubes grew poorly when glucose ran low, and adding glucose improved their development.",
+      "journal": "Stem Cell Reports",
+      "image": "tissue-volume"
+    }
   ]
 }
