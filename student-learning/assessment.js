@@ -1,7 +1,10 @@
 'use strict';
 (() => {
-  const API='https://mterm2026-559f9bf571b5.herokuapp.com/api/birt/pharmaquest';
-  const KEY='birt-pharmaquest-dsl6-v1';
+  const activityId=document.documentElement.dataset.activity || 'dsl6';
+  const isAntibiotic=activityId==='antibiotic-challenge';
+  const activityTitle=isAntibiotic?'Antibiotic Challenge':'DSL Activity 6';
+  const API='https://mterm2026-559f9bf571b5.herokuapp.com/api/birt/pharmaquest'+(isAntibiotic?'/antibiotic-challenge':'');
+  const KEY='birt-pharmaquest-'+activityId+'-v1';
   const $=id=>document.getElementById(id), rounds=['Target','Therapeutic effect','Safety'];
   let session=null, sheet=null, dirty={}, position=0, offset=0, busy=false, confirming=false, submitRequested=false, readonly=false;
   let flushTimer, nextPoll=0, lastScreen='';
@@ -53,7 +56,7 @@
     screen('quiz');
     const q=sheet.questions[position], {answers,flags}=current();
     $('answered').textContent=countSummary().answered+' / '+answers.length+' answered';
-    $('round').textContent=rounds[q.round]+' · Question '+(position+1)+' of '+answers.length;
+    $('round').textContent=rounds[q.round]+' · Question '+(position+1)+' of '+answers.length+(q.level?' · '+q.level:'');
     $('drug').textContent=q.drug;$('prompt').textContent=q.prompt;
     $('options').replaceChildren(...q.options.map(option=>{
       const b=node('button',option.text,'choice');b.type='button';b.setAttribute('aria-pressed',String(answers[q.id]===option.id));
@@ -124,33 +127,36 @@
   function renderResult(data,readOnly) {
     notice();screen('result');
     const {score,total,percent,passed,byRound}=data.result;
+    const roundSizes=rounds.map((_,i)=>data.questions.filter(q=>q.round===i).length);
+    const hasReflections=!readOnly && Boolean(data.reflectionPrompts?.length) && Boolean($('reflection-panel'));
     $('result-head').textContent=readOnly?'Your submitted answers':'Your results';
     $('outcome').textContent=score+' / '+total+' · '+percent+'% · '+(passed?'PASS':'FAIL');
-    $('result-note').textContent=(data.reason==='timeout'?'Time expired. Your saved answers were submitted automatically. ':'Your submitted answers are final. ')+'Pass mark: 50% (14/27).';
-    $('breakdown').replaceChildren(...byRound.map((n,i)=>node('span',rounds[i]+' '+n+'/9')));
+    $('result-note').textContent=(data.reason==='timeout'?'Time expired. Your saved answers were submitted automatically. ':'Your submitted answers are final. ')+'Pass mark: 50% ('+Math.ceil(total/2)+'/'+total+').';
+    $('breakdown').replaceChildren(...byRound.map((n,i)=>node('span',rounds[i]+' '+n+'/'+roundSizes[i])));
     $('reviews').replaceChildren(...data.questions.map((q,i)=>{
       const block=node('article',undefined,'answer-row'), valid=q.selected!==null && q.selected===q.answer;
       block.append(node('h3',(i+1)+'. '+q.drug+' · '+rounds[q.round]),node('p',q.prompt),node('p',q.selected===null?'Unanswered':'Your answer: '+q.selected),
         node('p',valid?'Correct':'Correct answer: '+q.answer,valid?'correct':'incorrect'),node('p',q.explanation));return block;
     }));
-    $('review').open=readOnly;$('reflection-panel').hidden=readOnly;
-    if(!readOnly){
+    $('review').open=readOnly;
+    if($('reflection-panel'))$('reflection-panel').hidden=!hasReflections;
+    if(hasReflections){
       $('ref-fields').replaceChildren(...data.reflectionPrompts.map((p,i)=>{
         const l=node('label',p),t=node('textarea');t.maxLength=2000;t.value=data.reflections[i];l.append(t);return l;
       }));
     }
     $('download-report').onclick=()=>{
-      const lines=['PHARMAQUEST · DSL ACTIVITY 6',score+'/'+total+' ('+percent+'%) · '+(passed?'PASS':'FAIL'),'Pass mark: 50%','',
-        ...byRound.map((v,i)=>rounds[i]+': '+v+'/9'),'',
+      const lines=['PHARMAQUEST · '+activityTitle.toUpperCase(),score+'/'+total+' ('+percent+'%) · '+(passed?'PASS':'FAIL'),'Pass mark: 50%','',
+        ...byRound.map((v,i)=>rounds[i]+': '+v+'/'+roundSizes[i]),'',
         ...data.questions.flatMap((q,i)=>[(i+1)+'. '+q.drug+' — '+rounds[q.round],q.prompt,'Your answer: '+(q.selected??'Unanswered'),'Correct answer: '+q.answer,q.explanation,''])];
-      if(!readOnly) for(const label of $('ref-fields').children){const val=label.querySelector('textarea').value.trim();if(val)lines.push(label.firstChild.textContent+': '+val);}
+      if(hasReflections) for(const label of $('ref-fields').children){const val=label.querySelector('textarea').value.trim();if(val)lines.push(label.firstChild.textContent+': '+val);}
       const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
-      const link=node('a');link.href=url;link.download='PharmaQuest_DSL6_Report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const link=node('a');link.href=url;link.download=isAntibiotic?'PharmaQuest_Antibiotic_Report.txt':'PharmaQuest_DSL6_Report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
     $('end-session').hidden=readOnly;$('retry').hidden=true;
   }
   $('end-session').onclick=()=>{if(confirm('Finish this browser session? Your submitted answers remain available through your results email.')){clearDevice();location.reload();}};
-  $('ref-form').onsubmit=async e=>{
+  if($('ref-form'))$('ref-form').onsubmit=async e=>{
     e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;
     try{const values=[...$('ref-fields').querySelectorAll('textarea')].map(x=>x.value);
       const {data}=await api('/reflections','PUT',{reflections:values,revision:sheet.revision});sheet.revision=data.revision;
@@ -163,7 +169,7 @@
     $('start').disabled=true;notice('Starting your assessment…');
     try {
       const hex=arr=>Array.from(arr,b=>b.toString(16).padStart(2,'0')).join('');
-      const id=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('birt-dsl6:'+fields.studentId.trim().normalize('NFKC').toUpperCase()))));
+      const id=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('birt-'+activityId+':'+fields.studentId.trim().normalize('NFKC').toUpperCase()))));
       const secret=session?.id===id?session.auth.split('.')[1]:hex(crypto.getRandomValues(new Uint8Array(32)));
       session={id,auth:id+'.'+secret};saveDevice();
       const {data}=await api('/start','POST',{...fields,secret},null);
@@ -189,7 +195,7 @@
     }
     if(!readonly){
       screen('welcome');$('start').disabled=true;
-      try{await api('/health');notice();$('start').disabled=false;$('retry').hidden=true;}
+      try{const {data}=await api('/health');if(data.activity!==activityId)throw Error('Activity unavailable');notice();$('start').disabled=false;$('retry').hidden=true;}
       catch{notice('PharmaQuest is temporarily unavailable. Reconnect before starting your timed attempt.');$('retry').hidden=false;}
     }
   }
