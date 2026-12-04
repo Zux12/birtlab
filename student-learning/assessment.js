@@ -146,9 +146,12 @@
       }));
     }
     $('download-report').onclick=()=>{
-      const lines=['PHARMAQUEST · '+activityTitle.toUpperCase(),score+'/'+total+' ('+percent+'%) · '+(passed?'PASS':'FAIL'),'Pass mark: 50%','',
+      const seconds=Math.max(0,Math.floor((Date.parse(data.submittedAt)-Date.parse(data.startedAt))/1000));
+      const elapsed=Number.isFinite(seconds)?['Elapsed: '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')]:[];
+      const identity=data.student?['Student: '+data.student.name,'Student ID: '+data.student.id,'Email: '+data.student.email]:[];
+      const lines=['PHARMAQUEST · '+activityTitle.toUpperCase(),...identity,...elapsed,score+'/'+total+' ('+percent+'%) · '+(passed?'PASS':'FAIL'),'Pass mark: 50%','',
         ...byRound.map((v,i)=>rounds[i]+': '+v+'/'+roundSizes[i]),'',
-        ...data.questions.flatMap((q,i)=>[(i+1)+'. '+q.drug+' — '+rounds[q.round],q.prompt,'Your answer: '+(q.selected??'Unanswered'),'Correct answer: '+q.answer,q.explanation,''])];
+        ...data.questions.flatMap((q,i)=>[(i+1)+'. '+q.drug+' — '+rounds[q.round]+(q.level?' · '+q.level:''),q.prompt,'Your answer: '+(q.selected??'Unanswered'),'Correct answer: '+q.answer,q.explanation,''])];
       if(hasReflections) for(const label of $('ref-fields').children){const val=label.querySelector('textarea').value.trim();if(val)lines.push(label.firstChild.textContent+': '+val);}
       const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
       const link=node('a');link.href=url;link.download=isAntibiotic?'PharmaQuest_Antibiotic_Report.txt':'PharmaQuest_DSL6_Report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
