@@ -186,5 +186,25 @@
       "journal": "Stem Cell Reports",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-09": [
+    {
+      "pmid": "43078415",
+      "published": "2026-11-24",
+      "topic": "Tissue modelling",
+      "headline": "A gel keeps lung slices alive long enough to study scarring",
+      "summary": "Researchers kept thin slices of lung tissue in a gel for three weeks, with more than 80% of the cells surviving. When they stiffened the gel and added chemical signals linked to scarring, the slices showed changes in genes and proteins seen in scarred lungs.",
+      "journal": "Acta Biomaterialia",
+      "image": "tissue-volume"
+    },
+    {
+      "pmid": "43025151",
+      "published": "2026-11-10",
+      "topic": "Biomaterials",
+      "headline": "Infrared light helps predict how firmly a medicine patch holds",
+      "summary": "Researchers scanned adhesive patches with near-infrared light and tested how well several models predicted their resistance to sliding. A deep learning model came closest to the lab measurements on a separate batch, suggesting a way to check patches without damaging them.",
+      "journal": "Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy",
+      "image": "image-segmentation"
+    }
   ]
 }
