@@ -124,12 +124,58 @@
       "date": "2026-11-30",
       "title": "Structural anisotropy governs mechanical response of fibrous hydrogel to multiaxial spherically symmetric deformation.",
       "url": "https://europepmc.org/article/MED/43102951"
+    },
+    "doi:10.3389/fbioe.2026.1999945": {
+      "date": "2026-12-07",
+      "title": "Engineering the perfusable vascular niche of the bone marrow: from scaffolds to microfluidic and bioprinted models",
+      "url": "https://doi.org/10.3389/fbioe.2026.1999945"
+    },
+    "doi:10.26599/nr.2026.94909287": {
+      "date": "2026-12-07",
+      "title": "Mechanism-guided nano and advanced biomaterials for intrauterine adhesions: From pathological microenvironment modulation to functional endometrial regeneration",
+      "url": "https://doi.org/10.26599/nr.2026.94909287"
+    },
+    "doi:10.1039/d6bm01150k": {
+      "date": "2026-12-07",
+      "title": "From fiber to tissue: Drop-on-Demand bioprinting of collagen bioinks into warp-knitted PCL spacer fabrics for trilineage hMSC differentiation",
+      "url": "https://doi.org/10.1039/d6bm01150k"
+    },
+    "doi:10.3892/br.2026.2229": {
+      "date": "2026-12-07",
+      "title": "Regenerative biomaterial strategies for cleft lip and palate repair: Advances in sponge‑based applications (Review)",
+      "url": "https://doi.org/10.3892/br.2026.2229"
+    },
+    "doi:10.1039/d6tb00363j": {
+      "date": "2026-12-07",
+      "title": "Boron containing microparticle-loaded alginate dialdehyde-gelatin coatings on melt electrowritten PCL scaffolds for soft tissue engineering.",
+      "url": "https://europepmc.org/article/MED/43137980"
+    },
+    "doi:10.1007/s12015-026-11291-6": {
+      "date": "2026-12-07",
+      "title": "Decellularized Amniotic Membrane Scaffold Promotes Metabolic and Extracellular Matrix-Related Transcriptomic Reprogramming in Mesenchymal Stem Cells. ",
+      "url": "https://europepmc.org/article/MED/43142547"
+    },
+    "doi:10.1016/j.actbio.2026.12.017": {
+      "date": "2026-12-07",
+      "title": "Multi-color &lt;sup&gt;19&lt;/sup&gt;F MRI reveals the in vivo spatiotemporal relationship between immune cell trafficking and ECM hydrogel degradation.",
+      "url": "https://europepmc.org/article/MED/43139336"
+    },
+    "doi:10.1021/acsabm.6c01887": {
+      "date": "2026-12-07",
+      "title": "Gradient Porous PLLA Microsphere/Thermoresponsive Hydrogel Injectable Composite for Soft Tissue Augmentation and Collagen Regeneration. ",
+      "url": "https://europepmc.org/article/MED/43142684"
+    },
+    "doi:10.1039/d6tb01170e": {
+      "date": "2026-12-07",
+      "title": "Hypoxic hUCMSC-derived exosomes loaded on gelatin-hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through YAP/TAZ signaling-mediated angiogenesis and osteogenesis.",
+      "url": "https://europepmc.org/article/MED/43137719"
     }
   },
   "issues": [
     "2026-11-16",
     "2026-11-23",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-07"
   ],
   "opportunities": {},
   "titles": {
@@ -157,6 +203,15 @@
     "heparin inspired hydrogel based perfusable microphysiological systems promoting vascularized bone regeneration": "2026-11-30",
     "xeno free peptide functionalized hydrogels support hipsc encapsulation and in situ differentiation into cardiomyocytes with enhanced structural maturation": "2026-11-30",
     "tough wet adhesive silk fibroin hydrogel enabled by lipoic acid self polymerization for endogenous therapeutic repair of oral ulcers": "2026-11-30",
-    "structural anisotropy governs mechanical response of fibrous hydrogel to multiaxial spherically symmetric deformation": "2026-11-30"
+    "structural anisotropy governs mechanical response of fibrous hydrogel to multiaxial spherically symmetric deformation": "2026-11-30",
+    "engineering the perfusable vascular niche of the bone marrow from scaffolds to microfluidic and bioprinted models": "2026-12-07",
+    "mechanism guided nano and advanced biomaterials for intrauterine adhesions from pathological microenvironment modulation to functional endometrial regeneration": "2026-12-07",
+    "from fiber to tissue drop on demand bioprinting of collagen bioinks into warp knitted pcl spacer fabrics for trilineage hmsc differentiation": "2026-12-07",
+    "regenerative biomaterial strategies for cleft lip and palate repair advances in sponge based applications review": "2026-12-07",
+    "boron containing microparticle loaded alginate dialdehyde gelatin coatings on melt electrowritten pcl scaffolds for soft tissue engineering": "2026-12-07",
+    "decellularized amniotic membrane scaffold promotes metabolic and extracellular matrix related transcriptomic reprogramming in mesenchymal stem cells": "2026-12-07",
+    "multi color lt sup gt 19 lt sup gt f mri reveals the in vivo spatiotemporal relationship between immune cell trafficking and ecm hydrogel degradation": "2026-12-07",
+    "gradient porous plla microsphere thermoresponsive hydrogel injectable composite for soft tissue augmentation and collagen regeneration": "2026-12-07",
+    "hypoxic hucmsc derived exosomes loaded on gelatin hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through yap taz signaling mediated angiogenesis and osteogenesis": "2026-12-07"
   }
 }
