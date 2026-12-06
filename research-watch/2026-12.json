@@ -206,5 +206,39 @@
       "journal": "Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy",
       "image": "image-segmentation"
     }
+  ],
+  "2026-12-10": [
+    {
+      "pmid": "43105731",
+      "published": "2026-11-16",
+      "topic": "Bioprinting",
+      "headline": "A printed patch helps rat hearts pump after a heart attack",
+      "summary": "Researchers fitted injured rat hearts with a printed patch containing heart cells, tiny channels and two substances intended to stimulate repair. Rats that received the combined treatment had better pumping function and less scar tissue than untreated rats.",
+      "journal": "iScience",
+      "figure": {
+        "alt": "Microscope image of green cells lining a channel in the printed heart patch, with surrounding tissue below.",
+        "credit": "Hwang et al., 2026, Fig. 3D (cropped from Fig. 3)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813195/figure/fig3/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "printed-layers"
+    },
+    {
+      "pmid": "43124167",
+      "published": "2026-12-02",
+      "topic": "Tissue engineering",
+      "headline": "Lab-grown muscle powers a gripper and can be swapped out for repairs",
+      "summary": "Researchers grew mouse muscle cells on flexible frames and used magnets to attach the muscles to small devices. In lab tests, the muscles closed a gripper, and replacing a damaged muscle restored movement in a jointed arm.",
+      "journal": "Science Advances",
+      "figure": {
+        "alt": "Side-by-side photographs show the muscle-powered gripper with its jaws open at rest and closer together when activated.",
+        "credit": "Yang et al., 2026, Fig. 9A (cropped to the two gripper photographs)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826969/figure/F9/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "cell-tracking"
+    }
   ]
 }
