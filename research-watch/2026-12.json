@@ -240,5 +240,32 @@
       },
       "image": "cell-tracking"
     }
+  ],
+  "2026-12-11": [
+    {
+      "pmid": "43033303",
+      "published": "2026-11-14",
+      "topic": "Dental biomaterials",
+      "headline": "Does a green tea compound help fillings stay in place?",
+      "summary": "Dentists used adhesive with or without a green tea compound to repair worn areas near the gumline in 29 people. Among the 21 who returned after two years, adding the compound made no detectable difference in how well the fillings held up.",
+      "journal": "Clinical Oral Investigations",
+      "figure": {
+        "alt": "Close-up of a tooth restored near the gumline, photographed two years after treatment with the modified adhesive.",
+        "credit": "Albuquerque et al., 2026, Fig. 2 (cropped to the ER-EGCG photograph at 24 months)",
+        "source": "https://link.springer.com/article/10.1007/s00784-026-07282-z/figures/2",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "scaffold-volume"
+    },
+    {
+      "pmid": "43116719",
+      "published": "2026-11-26",
+      "topic": "Tissue modelling",
+      "headline": "Inflammation changes how lab-grown gut tissue uses energy",
+      "summary": "Researchers grew miniature gut tissues from intestinal samples from five children with Crohn’s disease and five without it. When exposed to inflammatory signals, cells had less ATP, their main energy supply, even as levels of a protein that brings sugar into cells rose.",
+      "journal": "Scientific Reports",
+      "image": "tissue-volume"
+    }
   ]
 }
