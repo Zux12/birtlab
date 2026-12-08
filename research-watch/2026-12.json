@@ -267,5 +267,39 @@
       "journal": "Scientific Reports",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-12": [
+    {
+      "pmid": "43071224",
+      "published": "2026-11-23",
+      "topic": "Organ-on-chip",
+      "headline": "A chip keeps oxygen low while fluid flows past cells",
+      "summary": "Researchers built a microscope-slide device that keeps fluid flowing over cells while a neighbouring gas channel controls the oxygen supply. A fluorescent probe confirmed that brain tumour cells grown on the chip responded to low oxygen.",
+      "journal": "Biomedical Microdevices",
+      "figure": {
+        "alt": "Photograph of the transparent chip and its tubing on a microscope stage.",
+        "credit": "Ameziane et al., 2026, Fig. 3A (cropped to the device photograph)",
+        "source": "https://link.springer.com/article/10.1007/s10544-026-00857-3/figures/3",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "glass-chip"
+    },
+    {
+      "pmid": "43083400",
+      "published": "2026-11-25",
+      "topic": "Biomechanical modelling",
+      "headline": "A knee model gives different answers when the walking pattern changes",
+      "summary": "Researchers built knee models from MRI scans of three women, then ran each model with the woman’s own walking pattern and with a group average. As the foot took weight, the average pattern predicted higher stress on the inner knee cushion and lower stress on the outer one.",
+      "journal": "Journal of Orthopaedic Research",
+      "figure": {
+        "alt": "Two rows of colour maps compare predicted stress on the inner and outer knee cushions using one participant’s walking pattern and a group average.",
+        "credit": "Jahangir et al., 2026, Fig. 3A (cropped to participant 1)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801329/figure/jor70324-fig-0003/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "tissue-volume"
+    }
   ]
 }
