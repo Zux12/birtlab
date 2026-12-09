@@ -301,5 +301,32 @@
       },
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-13": [
+    {
+      "pmid": "43077145",
+      "published": "2026-11-24",
+      "topic": "Biomaterials",
+      "headline": "Printed bone plates hold up to a single load but fail sooner under repeated bending",
+      "summary": "Researchers fixed fractures in pig foot bones with either 3D-printed plastic plates or metal plates and tested the repairs in the lab. The two groups withstood similar peak loads in a single bending test, but the repairs with plastic plates failed sooner when bent repeatedly.",
+      "journal": "Journal of Materials Science: Materials in Medicine",
+      "figure": {
+        "alt": "A pig foot bone fitted with a printed plate rests in the bending-test rig.",
+        "credit": "dos Santos et al., 2026, Fig. 6a (cropped from Fig. 6)",
+        "source": "https://link.springer.com/article/10.1007/s10856-026-07138-8/figures/6",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "porous-bone"
+    },
+    {
+      "pmid": "43042994",
+      "published": "2026-11-17",
+      "topic": "Tissue imaging",
+      "headline": "A fluorescent probe shows where tendon cells respond to injury",
+      "summary": "Researchers used a fluorescent probe to track a gene called Dll4 in living strands of mouse tail tendon in the lab. After they wounded a strand, its cells produced more Dll4 messenger RNA near the injury, a response the team could see while the tissue was still alive.",
+      "journal": "Analyst",
+      "image": "image-segmentation"
+    }
   ]
 }
