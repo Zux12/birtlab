@@ -328,5 +328,25 @@
       "journal": "Analyst",
       "image": "image-segmentation"
     }
+  ],
+  "2026-12-14": [
+    {
+      "pmid": "43050184",
+      "published": "2026-11-17",
+      "topic": "Tissue engineering",
+      "headline": "Human bone cells form wider networks in gels with larger pores",
+      "summary": "Researchers grew human bone-forming cells in gels with pores averaging either four or eight micrometres across. Cells formed more extensive networks in the larger-pore gel, while those in the smaller-pore gel showed stronger signs of maturing into bone cells after three weeks.",
+      "journal": "Biomaterials Science",
+      "image": "cartilage-layers"
+    },
+    {
+      "pmid": "43079044",
+      "published": "2026-11-25",
+      "topic": "Organ-on-chip",
+      "headline": "A brain chip records when dopamine-producing cells slow their firing",
+      "summary": "Researchers used a chip to record electrical signals from human stem-cell-derived neurons grown alongside brain immune cells. The neurons fired less when directly exposed to a substance used to model Parkinson’s-related damage, but their firing changed little when only the immune cells were exposed.",
+      "journal": "Molecular Neurobiology",
+      "image": "glass-chip"
+    }
   ]
 }
