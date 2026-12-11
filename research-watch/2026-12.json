@@ -348,5 +348,39 @@
       "journal": "Molecular Neurobiology",
       "image": "glass-chip"
     }
+  ],
+  "2026-12-15": [
+    {
+      "pmid": "43112262",
+      "published": "2026-11-30",
+      "topic": "Organ-on-chip",
+      "headline": "Gut and liver chips stay connected through shared fluid channels",
+      "summary": "Researchers linked lab-grown gut and liver models with channels lined by blood vessel cells. Across the three cell types, average survival in the linked system ranged from 92% to 98%, falling to about 65% to 82% after alcohol exposure.",
+      "journal": "PLOS ONE",
+      "figure": {
+        "alt": "Microscope image of cells lining a fluid channel seven days after seeding, with a 50-micrometre scale bar.",
+        "credit": "Soffer et al., 2026, Fig. 4b(ii) (cropped from Fig. 4)",
+        "source": "https://doi.org/10.1371/journal.pone.0363471.g004",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "glass-chip"
+    },
+    {
+      "pmid": "43123129",
+      "published": "2026-12-02",
+      "topic": "Wound healing",
+      "headline": "A body-clock gene helps skin cells respond to serotonin during repair",
+      "summary": "Researchers tracked a body-clock gene called Npas2 in healing mouse skin and tested how repair cells responded to serotonin in the lab. Serotonin increased the activity of collagen-making genes in ordinary cells, but the response was much weaker in cells lacking Npas2.",
+      "journal": "The FASEB Journal",
+      "figure": {
+        "alt": "Merged fluorescence image showing signals for Npas2 and a serotonin receptor in the centre of a healing mouse skin wound on day seven.",
+        "credit": "Inagaki et al., 2026, Fig. 4C (cropped to the merged fluorescence image)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826869/figure/fsb272515-fig-0004/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "skin-culture"
+    }
   ]
 }
