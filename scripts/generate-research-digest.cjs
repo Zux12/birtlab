@@ -143,30 +143,70 @@ function emergingTopics(papers){
  ];
  return specs.map(spec=>({...spec,support:papers.find(p=>spec.match.test(p.title))})).filter(x=>x.support).slice(0,3);
 }
+const techMobileStyles = `<style>
+@media screen and (max-width:600px) {
+ body {overflow-wrap:anywhere}
+ .tech-layout, .tech-layout tbody, .tech-layout tr, .tech-layout td {display:block!important;box-sizing:border-box!important;width:100%!important}
+ .tech-photo {padding:0 0 10px!important}
+}
+@media screen and (max-width:480px) {
+ .digest-research-column {display:block!important;box-sizing:border-box!important;width:100%!important}
+}
+</style>`;
+
+function articleDetails(p, titleSize) {
+ return '<div style="font:700 10px Arial;color:#00858c;letter-spacing:.6px">'+esc(p.type)+' · '+esc(p.date)+'</div>'+
+  '<div style="font:700 '+titleSize+'px/1.35 Arial;margin:7px 0"><a style="color:#0c3048;text-decoration:none" href="'+esc(p.url)+'">'+esc(p.title)+'</a></div>'+
+  '<div style="font:11px Arial;color:#667984">'+esc(p.journal||'Indexed research record')+'</div>'+
+  '<a style="font:700 11px Arial;color:#00858c" href="'+esc(p.url)+'">ORIGINAL SOURCE →</a>';
+}
+
+function technologyFrontiers(papers, images) {
+ if (!papers.length) return '';
+ const table = '<table class="tech-layout" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">';
+ function picture(index) {
+  const image = images.get('tech-'+index);
+  return image ? '<img src="'+esc(image.url)+'" alt="'+esc(image.alt)+'" style="display:block;width:100%;height:130px;object-fit:cover;border-radius:7px">' : '';
+ }
+
+ const pair = papers.slice(0,2);
+ const cards = pair.map((paper,index) => {
+  const image = picture(index);
+  return '<td class="tech-card" width="'+(100/pair.length)+'%" valign="top" style="padding:8px">'+
+   (image ? '<div style="margin-bottom:10px">'+image+'</div>' : '')+articleDetails(paper,15)+'</td>';
+ }).join('');
+
+ let lastRow = '';
+ if (papers[2]) {
+  const image = picture(2);
+  const details = articleDetails(papers[2],15);
+  const story = image ? table+'<tr><td class="tech-photo" width="30%" valign="top" style="padding-right:16px">'+image+
+   '</td><td class="tech-copy" valign="middle">'+details+'</td></tr></table>' : details;
+  lastRow = '<tr><td colspan="2" style="padding:14px 8px 8px;border-top:1px solid #dce8eb">'+story+'</td></tr>';
+ }
+
+ return '<h2 style="font:800 23px Arial;color:#0b3047;margin:26px 0 10px">TECHNOLOGY <span style="color:#008d94">FRONTIERS</span></h2>'+
+  table+'<tr>'+cards+'</tr>'+lastRow+'</table>';
+}
+
 function makeHtml({date,lead,groups,opportunities}){
  const tech=groups[0].slice(0,3),pubs=groups[1].slice(0,3),materials=groups[2].slice(0,2);
  const trends=emergingTopics([lead,...groups.flat()]);
  const slots=[{id:'hero',paper:lead},...tech.map((paper,i)=>({id:'tech-'+i,paper})),...trends.map((t,i)=>({id:'trend-'+i,paper:t.support}))];
  const images=assignEditionImages(slots);
  const imageFor=id=>images.get(id);
- const cell=(p,mode='small',slotId='')=>'<div style="padding:10px 0;border-bottom:1px solid #dce8eb">'+
- (mode==='tech'&&imageFor(slotId)?'<img src="'+esc(imageFor(slotId).url)+'" alt="'+esc(imageFor(slotId).alt)+'" style="width:100%;height:130px;object-fit:cover;border-radius:7px;display:block;margin-bottom:10px">':'')+
- '<div style="font:700 10px Arial;color:#00858c;letter-spacing:.6px">'+esc(p.type)+' · '+esc(p.date)+'</div>'+
- '<div style="font:700 '+(mode==='tech'?'15':'13')+'px/1.35 Arial;margin:7px 0"><a style="color:#0c3048;text-decoration:none" href="'+esc(p.url)+'">'+esc(p.title)+'</a></div>'+
- '<div style="font:11px Arial;color:#667984">'+esc(p.journal||'Indexed research record')+'</div>'+
- '<a style="font:700 11px Arial;color:#00858c" href="'+esc(p.url)+'">ORIGINAL SOURCE →</a></div>';
- const cols=(items)=>items.map((p,i)=>'<td valign="top" width="'+Math.floor(100/Math.max(1,items.length))+'%" style="padding:8px;vertical-align:top">'+cell(p,'tech','tech-'+i)+'</td>').join('');
+ const cell=p=>'<div style="padding:10px 0;border-bottom:1px solid #dce8eb">'+articleDetails(p,13)+'</div>';
  const research=[...pubs,...materials].slice(0,3);
  const oppCard=(kind,label,items)=>items.length?'<td width="33%" valign="top" style="padding:8px"><div style="background:#f0f7f8;border-radius:9px;padding:14px"><h3 style="font:700 15px Arial;color:#0c3048">'+esc(label)+'</h3>'+items.map(o=>'<p style="font:12px/1.5 Arial"><a href="'+esc(o.url)+'">'+esc(o.title)+'</a></p>').join('')+'</div></td>':'';
  const oppCells=[oppCard('funding','RESEARCH GRANTS & FUNDING',opportunities.funding),oppCard('event','CONFERENCES & EVENTS',opportunities.event),oppCard('collaboration','COLLABORATION OPPORTUNITIES',opportunities.collaboration)].filter(Boolean).join('');
  const content='<tr><td style="padding:0 28px 24px">'+
- (tech.length?'<h2 style="font:800 23px Arial;color:#0b3047;margin:26px 0 10px">TECHNOLOGY <span style="color:#008d94">FRONTIERS</span></h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'+cols(tech)+'</tr></table>':'')+
+ technologyFrontiers(tech,images)+
  '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr>'+
- '<td width="50%" valign="top" style="padding:10px;border-top:2px solid #00858c"><h2 style="font:800 18px Arial;color:#0b3047">LATEST RESEARCH PUBLICATIONS</h2>'+research.map(p=>cell(p)).join('')+'</td>'+
- '<td width="50%" valign="top" style="padding:10px;border-top:2px solid #00858c"><h2 style="font:800 18px Arial;color:#0b3047">EMERGING RESEARCH TOPICS</h2>'+trends.map((t,i)=>'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #dce8eb;margin-bottom:12px"><tr><td width="92" valign="top" style="padding:7px 9px 10px 0">'+(imageFor('trend-'+i)?'<img src="'+esc(imageFor('trend-'+i).url)+'" alt="'+esc(imageFor('trend-'+i).alt)+'" width="88" style="display:block;width:88px;height:88px;object-fit:cover;border-radius:6px">':'')+'</td><td valign="top" style="padding:7px 0 10px"><div style="font:700 13px/1.3 Arial;color:#0b3047">0'+(i+1)+' · '+esc(t.title)+'</div><p style="font:12px/1.5 Arial;color:#4c6875;margin:5px 0">'+esc(t.description)+'</p><a style="font:700 11px Arial;color:#00858c" href="'+esc(t.support.url)+'">SUPPORTING PUBLICATION →</a></td></tr></table>').join('')+'</td></tr></table>'+
+ '<td class="digest-research-column" width="50%" valign="top" style="padding:10px;border-top:2px solid #00858c"><h2 style="font:800 18px Arial;color:#0b3047">LATEST RESEARCH PUBLICATIONS</h2>'+research.map(p=>cell(p)).join('')+'</td>'+
+ '<td class="digest-research-column" width="50%" valign="top" style="padding:10px;border-top:2px solid #00858c"><h2 style="font:800 18px Arial;color:#0b3047">EMERGING RESEARCH TOPICS</h2>'+trends.map((t,i)=>'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #dce8eb;margin-bottom:12px"><tr><td width="92" valign="top" style="padding:7px 9px 10px 0">'+(imageFor('trend-'+i)?'<img src="'+esc(imageFor('trend-'+i).url)+'" alt="'+esc(imageFor('trend-'+i).alt)+'" width="88" style="display:block;width:88px;height:88px;object-fit:cover;border-radius:6px">':'')+'</td><td valign="top" style="padding:7px 0 10px"><div style="font:700 13px/1.3 Arial;color:#0b3047">0'+(i+1)+' · '+esc(t.title)+'</div><p style="font:12px/1.5 Arial;color:#4c6875;margin:5px 0">'+esc(t.description)+'</p><a style="font:700 11px Arial;color:#00858c" href="'+esc(t.support.url)+'">SUPPORTING PUBLICATION →</a></td></tr></table>').join('')+'</td></tr></table>'+
  (oppCells?'<table role="presentation" width="100%" style="margin-top:20px"><tr>'+oppCells+'</tr></table>':'')+
  '</td></tr>';
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIRT Lab Research Digest · '+esc(date)+'</title></head><body style="margin:0;background:#eaf2f4;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:760px;background:#fff"><tr><td style="padding:24px 30px;border-top:5px solid #00858c"><table role="presentation" width="100%"><tr><td><strong style="font:900 28px Arial;color:#0b3047">BIRT<span style="color:#00858c">LAB</span></strong><div style="font:11px Arial;color:#536b74">Bioengineering &amp; Integrated<br>Regenerative Technologies Lab</div></td><td align="right"><strong style="font:900 21px Arial;color:#0b3047">RESEARCH <span style="color:#00858c">DIGEST</span></strong><div style="font:11px Arial;color:#536b74">WEEKLY TECHNOLOGY REVIEW · '+esc(date)+'</div></td></tr></table></td></tr>'+
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIRT Lab Research Digest · '+esc(date)+'</title>'+techMobileStyles+'</head><body style="margin:0;background:#eaf2f4;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:760px;background:#fff"><tr><td style="padding:24px 30px;border-top:5px solid #00858c"><table role="presentation" width="100%"><tr><td><strong style="font:900 28px Arial;color:#0b3047">BIRT<span style="color:#00858c">LAB</span></strong><div style="font:11px Arial;color:#536b74">Bioengineering &amp; Integrated<br>Regenerative Technologies Lab</div></td><td align="right"><strong style="font:900 21px Arial;color:#0b3047">RESEARCH <span style="color:#00858c">DIGEST</span></strong><div style="font:11px Arial;color:#536b74">WEEKLY TECHNOLOGY REVIEW · '+esc(date)+'</div></td></tr></table></td></tr>'+
  '<tr><td style="background:#07334d;color:#fff"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="52%" valign="middle" style="padding:27px"><div style="font:700 11px Arial;color:#9de5e5">FEATURE STORY</div><h1 style="font:800 26px/1.15 Arial;color:#fff">'+esc(lead.title)+'</h1><p style="font:13px Arial;color:#d7eef0">'+esc(lead.type)+' · '+esc(lead.date)+'</p><a style="display:inline-block;padding:12px;background:#fff;border-radius:22px;font:700 12px Arial;color:#007c83" href="'+esc(lead.url)+'">READ ORIGINAL RESEARCH →</a></td><td width="48%" valign="middle"><img src="'+esc(imageFor('hero').url)+'" alt="Illustrative image for the featured technology, not a figure from the publication" style="width:100%;max-height:300px;object-fit:cover;display:block"></td></tr></table></td></tr>'+
  content+
  '<tr><td style="background:#075365;padding:24px 30px;color:#fff;font:12px Arial">BIRT Lab Research Digest · <a style="color:#b9f1ef" href="https://birtlab.com/research-digest-latest.html">View online</a><p style="font:11px/1.5 Arial;color:#d7ebed">Research titles and bibliographic metadata are sourced from live indexes. Images are illustrative, not original study figures. To unsubscribe, email <a href="mailto:research@birtlab.com?subject=Unsubscribe%20from%20BIRT%20Lab%20Research%20Digest&body=Dear%20BIRT%20Lab%20Team%2C%0A%0APlease%20unsubscribe%20my%20email%20address%20from%20the%20BIRT%20Lab%20Research%20Digest%20mailing%20list.%0A%0AEmail%20address%3A%20%0A%0AThank%20you." style="color:#b9f1ef">research@birtlab.com</a> with a prepared unsubscribe request. Requests are processed manually.</p></td></tr></table></td></tr></table></body></html>';
