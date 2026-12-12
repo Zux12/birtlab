@@ -382,5 +382,32 @@
       },
       "image": "skin-culture"
     }
+  ],
+  "2026-12-16": [
+    {
+      "pmid": "43120825",
+      "published": "2026-12-01",
+      "topic": "Cardiac tissue engineering",
+      "headline": "Heart tissues on a chip respond differently to the same drugs",
+      "summary": "Researchers grew beating tissues from human stem cells to model the upper and lower chambers of the heart, then recorded their responses to drugs. The lower-chamber tissues were more likely to stop beating during the tests.",
+      "journal": "Advanced Biology",
+      "figure": {
+        "alt": "Fluorescence micrograph of lab-grown ventricular muscle cells, with arrows marking stripes in their contractile fibres.",
+        "credit": "Mantegazza et al., 2026, Fig. 3E (cropped to the merged ventricular micrograph)",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824463/figure/adbi70166-fig-0003/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "chip-flow"
+    },
+    {
+      "pmid": "43122587",
+      "published": "2026-12-02",
+      "topic": "Regenerative medicine",
+      "headline": "Mice walked more evenly after stem cell treatment for a knee injury",
+      "summary": "Researchers injected stem cells into injured mouse knees and followed recovery for eight weeks. Treated mice walked more symmetrically than untreated mice, although tissue tests found no significant improvement in cartilage damage or joint inflammation.",
+      "journal": "The FASEB Journal",
+      "image": "cartilage-layers"
+    }
   ]
 }
