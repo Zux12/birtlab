@@ -409,5 +409,25 @@
       "journal": "The FASEB Journal",
       "image": "cartilage-layers"
     }
+  ],
+  "2026-12-17": [
+    {
+      "pmid": "43119137",
+      "published": "2026-12-01",
+      "topic": "Wound dressings",
+      "headline": "A gel grips wet tissue and releases when cooled",
+      "summary": "In mice with a liver injury, a gelatin dressing stopped bleeding within a minute and reduced blood loss by 93% compared with untreated mice. Gentle cooling loosened the gel so it could be removed.",
+      "journal": "International Journal of Biological Macromolecules",
+      "image": "hydrogel-dressing"
+    },
+    {
+      "pmid": "43133592",
+      "published": "2026-12-03",
+      "topic": "3D-printed anatomy",
+      "headline": "A printed upper jaw shows two tooth layers on a scan",
+      "summary": "Researchers printed a model upper jaw using different plastics to represent its tissues. On CT scans, the outer enamel appeared brighter than the dentin beneath it in all 14 model teeth.",
+      "journal": "Dentomaxillofacial Radiology",
+      "image": "printed-layers"
+    }
   ]
 }
