@@ -429,5 +429,25 @@
       "journal": "Dentomaxillofacial Radiology",
       "image": "printed-layers"
     }
+  ],
+  "2026-12-18": [
+    {
+      "pmid": "43139151",
+      "published": "2026-12-04",
+      "topic": "Corneal imaging",
+      "headline": "Smoother corneas were linked to clearer vision after a cell transplant",
+      "summary": "Researchers followed 21 eyes treated with lab-grown cells for Fuchs corneal dystrophy. Six months later, eyes with fewer prominent bumps on the inner surface of the cornea had sharper vision with glasses.",
+      "journal": "American Journal of Ophthalmology",
+      "image": "cell-tracking"
+    },
+    {
+      "pmid": "43122520",
+      "published": "2026-12-02",
+      "topic": "Bone scaffolds",
+      "headline": "More cells clung to a bone scaffold under repeated compression",
+      "summary": "In a lab test, researchers repeatedly squeezed a porous scaffold made from two plastics and counted the cells that stayed attached. They found 64 cells per microscope field on the compressed scaffold, compared with 17 on one held still.",
+      "journal": "Journal of Biomedical Materials Research Part A",
+      "image": "porous-bone"
+    }
   ]
 }
