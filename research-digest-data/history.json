@@ -169,13 +169,29 @@
       "date": "2026-12-07",
       "title": "Hypoxic hUCMSC-derived exosomes loaded on gelatin-hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through YAP/TAZ signaling-mediated angiogenesis and osteogenesis.",
       "url": "https://europepmc.org/article/MED/43137719"
+    },
+    "doi:10.1021/acsabm.6c01610": {
+      "date": "2026-12-14",
+      "title": "Extrusion-Based 3D-Printed Hyaluronic Acid-Chitosan Conjugate Hydrogel Patches for Skin Tissue Regeneration. ",
+      "url": "https://europepmc.org/article/MED/43179587"
+    },
+    "doi:10.1007/s00449-026-03480-x": {
+      "date": "2026-12-14",
+      "title": "Development and scale translation of a specific growth rate controlled fed-batch process for recombinant ranibizumab Fab production using a high-throughput microbioreactor. ",
+      "url": "https://europepmc.org/article/MED/43179320"
+    },
+    "pmc:PMC:PMC13857547": {
+      "date": "2026-12-14",
+      "title": "Magnetic separation-assisted functional nucleic acid lateral flow biosensor for detection of Escherichia coli and Klebsiella pneumoniae in blood cultures",
+      "url": "https://europepmc.org/article/PMC/PMC13857547"
     }
   },
   "issues": [
     "2026-11-16",
     "2026-11-23",
     "2026-11-30",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-14"
   ],
   "opportunities": {},
   "titles": {
@@ -212,6 +228,9 @@
     "decellularized amniotic membrane scaffold promotes metabolic and extracellular matrix related transcriptomic reprogramming in mesenchymal stem cells": "2026-12-07",
     "multi color lt sup gt 19 lt sup gt f mri reveals the in vivo spatiotemporal relationship between immune cell trafficking and ecm hydrogel degradation": "2026-12-07",
     "gradient porous plla microsphere thermoresponsive hydrogel injectable composite for soft tissue augmentation and collagen regeneration": "2026-12-07",
-    "hypoxic hucmsc derived exosomes loaded on gelatin hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through yap taz signaling mediated angiogenesis and osteogenesis": "2026-12-07"
+    "hypoxic hucmsc derived exosomes loaded on gelatin hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through yap taz signaling mediated angiogenesis and osteogenesis": "2026-12-07",
+    "extrusion based 3d printed hyaluronic acid chitosan conjugate hydrogel patches for skin tissue regeneration": "2026-12-14",
+    "development and scale translation of a specific growth rate controlled fed batch process for recombinant ranibizumab fab production using a high throughput microbioreactor": "2026-12-14",
+    "magnetic separation assisted functional nucleic acid lateral flow biosensor for detection of escherichia coli and klebsiella pneumoniae in blood cultures": "2026-12-14"
   }
 }
