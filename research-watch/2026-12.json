@@ -449,5 +449,25 @@
       "journal": "Journal of Biomedical Materials Research Part A",
       "image": "porous-bone"
     }
+  ],
+  "2026-12-19": [
+    {
+      "pmid": "43163761",
+      "published": "2026-12-09",
+      "topic": "Spinal disc repair",
+      "headline": "An injectable gel helps damaged spinal discs retain cells in the lab",
+      "summary": "Researchers tested a gel made from collagen and hyaluronic acid in injured cow spinal discs kept alive in the lab. Discs treated with the gel retained more cells in their soft centres and had more of a protein that helps the tissue hold water.",
+      "journal": "JOR Spine",
+      "image": "cell-tracking"
+    },
+    {
+      "pmid": "43126430",
+      "published": "2026-12-02",
+      "topic": "Peripheral nerve repair",
+      "headline": "A printed tube guides nerve regrowth across a gap",
+      "summary": "Researchers used a printed tube that releases drug-carrying particles in response to a local enzyme to bridge a one-centimetre gap in a rat leg nerve. Nerve fibres regrew and recovered function to a similar degree as with a graft made from the animal’s own nerve.",
+      "journal": "Acta Biomaterialia",
+      "image": "tissue-volume"
+    }
   ]
 }
