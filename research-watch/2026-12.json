@@ -469,5 +469,25 @@
       "journal": "Acta Biomaterialia",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-20": [
+    {
+      "pmid": "43155979",
+      "published": "2026-12-08",
+      "topic": "Liver bioprinting",
+      "headline": "A printed liver model works better with two cell types",
+      "summary": "Researchers used jellyfish collagen to print human liver-like cells around a core of blood vessel cells. The lab models with both cell types released more albumin, a protein made by the liver, and stored more sugar than models with just one cell type.",
+      "journal": "Journal of Biomedical Materials Research Part A",
+      "image": "print-nozzle"
+    },
+    {
+      "pmid": "43120839",
+      "published": "2026-12-01",
+      "topic": "Shape-memory implants",
+      "headline": "A foldable implant pairs a shape-changing layer with living cells",
+      "summary": "Researchers printed two layers together and tested in the lab how well the material regained its shape after folding. More than 80% of the cells in the gel layer remained alive throughout the seven-day test.",
+      "journal": "Macromolecular Bioscience",
+      "image": "printed-layers"
+    }
   ]
 }
