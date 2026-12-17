@@ -489,5 +489,25 @@
       "journal": "Macromolecular Bioscience",
       "image": "printed-layers"
     }
+  ],
+  "2026-12-21": [
+    {
+      "pmid": "43172354",
+      "published": "2026-12-11",
+      "topic": "Retinal organoids",
+      "headline": "A growth factor helps retinal nerve cells grow longer branches",
+      "summary": "Researchers added a protein called GDF-15 to tiny models of the human retina grown from stem cells. Compared with untreated controls, the nerve cells they tracked grew more branches, and those branches were longer on average.",
+      "journal": "Experimental Eye Research",
+      "image": "cell-tracking"
+    },
+    {
+      "pmid": "43179662",
+      "published": "2026-12-09",
+      "topic": "Tendon biomechanics",
+      "headline": "Two anchors held an Achilles tendon repair together for longer",
+      "summary": "Researchers tested three stitch patterns by repeatedly pulling on 27 repaired cow Achilles tendons in the lab. Five of nine repairs with two parallel stitches and two anchors lasted all 1,000 cycles, but even these repairs opened by more than 5 millimetres as the load rose.",
+      "journal": "Injury",
+      "image": "tissue-volume"
+    }
   ]
 }
