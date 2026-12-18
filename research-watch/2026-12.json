@@ -509,5 +509,25 @@
       "journal": "Injury",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-22": [
+    {
+      "pmid": "43164453",
+      "published": "2026-12-10",
+      "topic": "Skin bioprinting",
+      "headline": "A bioink made with skin proteins comes close to the stiffness of skin",
+      "summary": "Researchers mixed the supporting material left after removing skin cells with a printable gelatin gel. In lab tests, the blend had a stiffness within the range reported for skin, and the skin-derived material helped human connective tissue cells multiply and move.",
+      "journal": "ACS Biomaterials Science & Engineering",
+      "image": "skin-culture"
+    },
+    {
+      "pmid": "43153723",
+      "published": "2026-12-04",
+      "topic": "Biodegradable bone implants",
+      "headline": "Adding magnesium helps an iron implant break down faster",
+      "summary": "In lab tests, an iron–magnesium alloy corroded faster than pure iron. When researchers placed the alloy in rat thigh bones, they also observed new bone formation at the implant site.",
+      "journal": "Biomaterials",
+      "image": "scaffold-volume"
+    }
   ]
 }
