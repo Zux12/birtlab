@@ -529,5 +529,25 @@
       "journal": "Biomaterials",
       "image": "scaffold-volume"
     }
+  ],
+  "2026-12-23": [
+    {
+      "pmid": "43154146",
+      "published": "2026-12-08",
+      "topic": "Reproductive tissue models",
+      "headline": "A fallopian tube on a chip lets researchers track sperm movement",
+      "summary": "Human fallopian tube cells grew into hormone-responsive folds on a chip. When researchers introduced live human sperm, higher doses of an experimental non-hormonal contraceptive reduced sperm movement more strongly.",
+      "journal": "Cell Stem Cell",
+      "image": "glass-chip"
+    },
+    {
+      "pmid": "43120250",
+      "published": "2026-12-01",
+      "topic": "Heart valve mechanics",
+      "headline": "Small shifts in the muscles supporting a heart valve change how much it leaks",
+      "summary": "Researchers used scans from children and tissue from pigs to build 15 heart valve models for lab tests. Moving the muscles that anchor the valve cords by just millimetres changed how much fluid leaked backwards, and raising them caused more leakage than lowering them.",
+      "journal": "Annals of Biomedical Engineering",
+      "image": "tissue-volume"
+    }
   ]
 }
