@@ -549,5 +549,25 @@
       "journal": "Annals of Biomedical Engineering",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-24": [
+    {
+      "pmid": "43118062",
+      "published": "2026-12-01",
+      "topic": "Artificial placenta technology",
+      "headline": "A silicon membrane adds oxygen to blood in a lab test",
+      "summary": "Researchers tested a prototype for an artificial placenta by passing blood through a shallow channel beside a porous membrane. At a blood flow of 3 millilitres per minute, the device transferred about 0.14 millilitres of oxygen per minute.",
+      "journal": "ASAIO Journal",
+      "image": "chip-flow"
+    },
+    {
+      "pmid": "43149465",
+      "published": "2026-12-07",
+      "topic": "Dental biomaterials",
+      "headline": "Glazed denture bases resist coffee stains better in the lab",
+      "summary": "Researchers tested discs of printed and milled denture resin using simulated brushing and repeated changes in coffee temperature. The coffee cycles caused the largest colour changes, and glazed samples generally changed colour less than unglazed ones.",
+      "journal": "The Journal of Prosthetic Dentistry",
+      "image": "scaffold-volume"
+    }
   ]
 }
