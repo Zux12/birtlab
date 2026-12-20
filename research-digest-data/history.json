@@ -184,6 +184,51 @@
       "date": "2026-12-14",
       "title": "Magnetic separation-assisted functional nucleic acid lateral flow biosensor for detection of Escherichia coli and Klebsiella pneumoniae in blood cultures",
       "url": "https://europepmc.org/article/PMC/PMC13857547"
+    },
+    "pmc:PMC:PMC13878696": {
+      "date": "2026-12-21",
+      "title": "Construction of pH-Responsive Chitosan-Gated Mesoporous Silica/Carboxymethyl Cellulose Composite Hydrogels for Sustained Delivery of Curcumin",
+      "url": "https://europepmc.org/article/PMC/PMC13878696"
+    },
+    "doi:10.1016/j.biotechadv.2026.109142": {
+      "date": "2026-12-21",
+      "title": "Custom-design bioprinters: recent advances towards aggregation-centered tissue engineering.",
+      "url": "https://europepmc.org/article/MED/43211747"
+    },
+    "doi:10.1038/s41563-026-02833-x": {
+      "date": "2026-12-21",
+      "title": "Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor.",
+      "url": "https://europepmc.org/article/MED/43212297"
+    },
+    "doi:10.1021/acsnano.6c13908": {
+      "date": "2026-12-21",
+      "title": "A Robust Liquid-Liquid Phase Separation-Based RNA Biosensor for Rapid Metabolic Toxicity Assessment of Micro/Nanoplastics.",
+      "url": "https://europepmc.org/article/MED/43210314"
+    },
+    "pmc:PMC:PMC13879548": {
+      "date": "2026-12-21",
+      "title": "Piezoelectric Biomaterials as Self-Powered Bioelectrical Modulators Enabling Pathological Microenvironment Remodeling for Bone Regeneration",
+      "url": "https://europepmc.org/article/PMC/PMC13879548"
+    },
+    "doi:10.1016/j.actbio.2026.12.053": {
+      "date": "2026-12-21",
+      "title": "Hydrogel Delivery of Aza-Glycine-Stabilized Type III Collagen Enhances Wound Healing in Diabetic Mice.",
+      "url": "https://europepmc.org/article/MED/43211859"
+    },
+    "pmc:PMC:PMC13879544": {
+      "date": "2026-12-21",
+      "title": "Influence of Graphene Oxide on the Network Architecture and Properties of Hydrogels Prepared by PET-RAFT Polymerization",
+      "url": "https://europepmc.org/article/PMC/PMC13879544"
+    },
+    "pmc:PMC:PMC13879186": {
+      "date": "2026-12-21",
+      "title": "Development of PAAM/1DL Hybrid Hydrogels with Improved Mechanical Properties and Photocatalytic Efficiency for Methylene Blue Removal",
+      "url": "https://europepmc.org/article/PMC/PMC13879186"
+    },
+    "pmc:PMC:PMC13879919": {
+      "date": "2026-12-21",
+      "title": "Salvia spinosa–poly(acrylic acid) composite hydrogels as bifunctional platforms: fixed-bed Cd(ii) adsorption kinetics and antifouling mixed-matrix membrane filtration",
+      "url": "https://europepmc.org/article/PMC/PMC13879919"
     }
   },
   "issues": [
@@ -191,7 +236,8 @@
     "2026-11-23",
     "2026-11-30",
     "2026-12-07",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-21"
   ],
   "opportunities": {},
   "titles": {
@@ -231,6 +277,15 @@
     "hypoxic hucmsc derived exosomes loaded on gelatin hydroxyapatite coated titanium scaffolds accelerate jaw bone regeneration through yap taz signaling mediated angiogenesis and osteogenesis": "2026-12-07",
     "extrusion based 3d printed hyaluronic acid chitosan conjugate hydrogel patches for skin tissue regeneration": "2026-12-14",
     "development and scale translation of a specific growth rate controlled fed batch process for recombinant ranibizumab fab production using a high throughput microbioreactor": "2026-12-14",
-    "magnetic separation assisted functional nucleic acid lateral flow biosensor for detection of escherichia coli and klebsiella pneumoniae in blood cultures": "2026-12-14"
+    "magnetic separation assisted functional nucleic acid lateral flow biosensor for detection of escherichia coli and klebsiella pneumoniae in blood cultures": "2026-12-14",
+    "construction of ph responsive chitosan gated mesoporous silica carboxymethyl cellulose composite hydrogels for sustained delivery of curcumin": "2026-12-21",
+    "custom design bioprinters recent advances towards aggregation centered tissue engineering": "2026-12-21",
+    "sensitive detection of exosomes with a non hermitian mxene optoelectronic biosensor": "2026-12-21",
+    "a robust liquid liquid phase separation based rna biosensor for rapid metabolic toxicity assessment of micro nanoplastics": "2026-12-21",
+    "piezoelectric biomaterials as self powered bioelectrical modulators enabling pathological microenvironment remodeling for bone regeneration": "2026-12-21",
+    "hydrogel delivery of aza glycine stabilized type iii collagen enhances wound healing in diabetic mice": "2026-12-21",
+    "influence of graphene oxide on the network architecture and properties of hydrogels prepared by pet raft polymerization": "2026-12-21",
+    "development of paam 1dl hybrid hydrogels with improved mechanical properties and photocatalytic efficiency for methylene blue removal": "2026-12-21",
+    "salvia spinosa poly acrylic acid composite hydrogels as bifunctional platforms fixed bed cd ii adsorption kinetics and antifouling mixed matrix membrane filtration": "2026-12-21"
   }
 }
