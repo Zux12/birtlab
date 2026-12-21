@@ -569,5 +569,25 @@
       "journal": "The Journal of Prosthetic Dentistry",
       "image": "scaffold-volume"
     }
+  ],
+  "2026-12-25": [
+    {
+      "pmid": "43115000",
+      "published": "2026-12-01",
+      "topic": "Textile-supported bioprinting",
+      "headline": "Knitted fabric holds printed collagen in shape for three weeks",
+      "summary": "Researchers printed small patches of collagen gel inside a flexible knitted scaffold. The patches kept their shape for 21 days, and human stem cells in the scaffold showed markers of bone, cartilage or fat development under different lab conditions.",
+      "journal": "Biomaterials Science",
+      "image": "cartilage-layers"
+    },
+    {
+      "pmid": "43153280",
+      "published": "2026-12-08",
+      "topic": "Wound dressings",
+      "headline": "Crab shells supply a material for experimental wound dressings",
+      "summary": "Researchers in Indonesia made flexible films with chitosan extracted from mud crab shells. In lab tests, the film with the most chitosan supported the greatest growth of fibroblasts, the cells that help rebuild connective tissue.",
+      "journal": "Drug Development and Industrial Pharmacy",
+      "image": "hydrogel-dressing"
+    }
   ]
 }
