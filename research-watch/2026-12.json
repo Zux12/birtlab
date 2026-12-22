@@ -589,5 +589,25 @@
       "journal": "Drug Development and Industrial Pharmacy",
       "image": "hydrogel-dressing"
     }
+  ],
+  "2026-12-26": [
+    {
+      "pmid": "43167288",
+      "published": "2026-12-10",
+      "topic": "Kidney disease models",
+      "headline": "A kidney chip reveals a weaker response to flowing fluid",
+      "summary": "Researchers grew kidney tubule cells on chips using stem cells from a patient with inherited polycystic kidney disease. When fluid flowed over the cells, their calcium signal was weaker than in cells on control chips.",
+      "journal": "Communications Biology",
+      "image": "glass-chip"
+    },
+    {
+      "pmid": "43214081",
+      "published": "2026-12-15",
+      "topic": "Cartilage imaging",
+      "headline": "Knee cartilage took longer to rebound after a walk in people with a repaired ligament",
+      "summary": "Researchers used MRI to compare 18 people who had undergone knee ligament reconstruction with 18 healthy volunteers after a 30-minute treadmill walk. In two knee regions, cartilage compressed more and recovered more slowly in the surgery group.",
+      "journal": "Orthopaedic Journal of Sports Medicine",
+      "image": "cartilage-layers"
+    }
   ]
 }
