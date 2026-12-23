@@ -609,5 +609,25 @@
       "journal": "Orthopaedic Journal of Sports Medicine",
       "image": "cartilage-layers"
     }
+  ],
+  "2026-12-27": [
+    {
+      "pmid": "43128263",
+      "published": "2026-12-03",
+      "topic": "Vocal fold tissue models",
+      "headline": "A layered gel lets researchers study vocal fold scarring",
+      "summary": "Researchers built a lab model with soft and stiff gel layers to mimic the tissue inside a vocal fold. When they added a protein involved in scarring, connective tissue cells showed a lasting response associated with scar formation.",
+      "journal": "Biomaterials Science",
+      "image": "tissue-volume"
+    },
+    {
+      "pmid": "43136495",
+      "published": "2026-12-04",
+      "topic": "Volumetric bioprinting",
+      "headline": "Shrinking a printed gel packs living cells closer together",
+      "summary": "Researchers shrank 3D-printed gels containing living cells and estimated that the cells became four times as densely packed. About 80% of the cells remained alive in the lab test.",
+      "journal": "Materials Horizons",
+      "image": "tissue-volume"
+    }
   ]
 }
