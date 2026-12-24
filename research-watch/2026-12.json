@@ -629,5 +629,25 @@
       "journal": "Materials Horizons",
       "image": "tissue-volume"
     }
+  ],
+  "2026-12-28": [
+    {
+      "pmid": "43192879",
+      "published": "2026-12-15",
+      "topic": "Blood vessel scaffolds",
+      "headline": "Hexagonal openings let a vessel scaffold stretch further",
+      "summary": "In lab tests, tubes with hexagonal openings stretched two to four times as far as tubes with square openings before they began to deform permanently. That advantage narrowed after 20,000 loading cycles as both designs softened.",
+      "journal": "Acta Biomaterialia",
+      "image": "vascular-network"
+    },
+    {
+      "pmid": "43203417",
+      "published": "2026-12-17",
+      "topic": "Stem cell culture",
+      "headline": "Hair follicle stem cells keep three paths open in a gel",
+      "summary": "Researchers in Vietnam compared human hair follicle stem cells grown on a flat surface with cells grown in a gel made from blood platelets. The gel-grown cells retained the ability to develop into bone, cartilage or fat cells in lab tests.",
+      "journal": "In Vitro Cellular & Developmental Biology - Animal",
+      "image": "cartilage-layers"
+    }
   ]
 }
