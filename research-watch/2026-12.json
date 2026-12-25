@@ -649,5 +649,25 @@
       "journal": "In Vitro Cellular & Developmental Biology - Animal",
       "image": "cartilage-layers"
     }
+  ],
+  "2026-12-29": [
+    {
+      "pmid": "43211168",
+      "published": "2026-12-18",
+      "topic": "Engineered skeletal muscle",
+      "headline": "Lab-grown muscle differs in how quickly it rebuilds force",
+      "summary": "Researchers grew 3D muscle from cells donated by healthy women and men. Individual fibres produced similar peak force for their size, but fibres from female donors were slower to build force again after release.",
+      "journal": "American Journal of Physiology-Cell Physiology",
+      "image": "porous-bone"
+    },
+    {
+      "pmid": "43155244",
+      "published": "2026-12-09",
+      "topic": "Ocular imaging",
+      "headline": "Eyelid scans show gland changes after a month of contact lens wear",
+      "summary": "In a 60-person study, scans of new silicone hydrogel lens wearers showed changes in the eyelid glands that supply oil to tears after one month. Among established wearers, the tear film broke up sooner in people who had worn lenses for over two years than in those with one to two years of use.",
+      "journal": "Graefe's Archive for Clinical and Experimental Ophthalmology",
+      "image": "image-segmentation"
+    }
   ]
 }
