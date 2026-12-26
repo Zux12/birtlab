@@ -669,5 +669,25 @@
       "journal": "Graefe's Archive for Clinical and Experimental Ophthalmology",
       "image": "image-segmentation"
     }
+  ],
+  "2026-12-30": [
+    {
+      "pmid": "43205318",
+      "published": "2026-12-11",
+      "topic": "Eardrum regeneration",
+      "headline": "Eardrum samples with more calcium deposits grew less in the lab",
+      "summary": "Researchers cultured 21 pieces of scarred eardrum tissue from 11 patients and measured how much each sample grew over 14 days. Samples with more extensive calcium deposits showed less new growth.",
+      "journal": "American Journal of Otolaryngology",
+      "image": "tissue-volume"
+    },
+    {
+      "pmid": "43205126",
+      "published": "2026-12-03",
+      "topic": "Pancreatic tissue engineering",
+      "headline": "A scaffold made from fat tissue helps pancreatic cells release insulin",
+      "summary": "Researchers removed the cells from rat fat tissue and used the remaining structure to grow insulin-producing mouse cells in the lab. When exposed to glucose, cells on the scaffold released more insulin than the control cells.",
+      "journal": "Biochemical and Biophysical Research Communications",
+      "image": "cell-tracking"
+    }
   ]
 }
