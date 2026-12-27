@@ -689,5 +689,39 @@
       "journal": "Biochemical and Biophysical Research Communications",
       "image": "cell-tracking"
     }
+  ],
+  "2026-12-31": [
+    {
+      "pmid": "43217273",
+      "published": "2026-12-18",
+      "topic": "Airway regeneration",
+      "headline": "Mice regrow a lining that clears particles from a windpipe graft",
+      "summary": "Researchers traced the mice’s own airway cells as they formed a new lining inside donor windpipe grafts. Two weeks after surgery, tiny beating hairs on the graft moved test beads as quickly as those in a normal windpipe.",
+      "journal": "Bioengineering & Translational Medicine",
+      "figure": {
+        "alt": "Fluorescence micrograph of the mouse graft lining. Pink arrows mark ciliated cells descended from the recipient’s airway cells.",
+        "credit": "Dharmadhikari et al., 2026, Figure 1 (cropped to panel b.2).",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13886540/figure/btm270210-fig-0001/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "cell-tracking"
+    },
+    {
+      "pmid": "43208831",
+      "published": "2026-12-16",
+      "topic": "Light-based bioprinting",
+      "headline": "Different cells need different ink mixtures to print clear pores",
+      "summary": "In lab tests, researchers adjusted how light travelled through a cell-filled ink to keep tiny pores open during printing. Blood vessel lining cells needed more of the light-clearing additive than skin fibroblasts, and an equal mix of the two needed an amount in between.",
+      "journal": "APL Bioengineering",
+      "figure": {
+        "alt": "Red blood vessel lining cells and green skin fibroblasts appear across a regular pattern of pores in a bioprinted scaffold.",
+        "credit": "Burmas et al., 2026, Figure 5C (cropped to the merged view).",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881470/figure/f5/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "print-nozzle"
+    }
   ]
 }
