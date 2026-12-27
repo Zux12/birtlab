@@ -229,6 +229,51 @@
       "date": "2026-12-21",
       "title": "Salvia spinosa–poly(acrylic acid) composite hydrogels as bifunctional platforms: fixed-bed Cd(ii) adsorption kinetics and antifouling mixed-matrix membrane filtration",
       "url": "https://europepmc.org/article/PMC/PMC13879919"
+    },
+    "doi:10.1080/10408347.2026.2782765": {
+      "date": "2026-12-28",
+      "title": "AI-Assisted ZnS/CuS Nanostructured Biosensors for Early Lung Cancer Biomarker Detection: Material Design, Multimodal Sensing and Translational Perspectives. ",
+      "url": "https://europepmc.org/article/MED/43243428"
+    },
+    "doi:10.1016/j.bios.2026.119540": {
+      "date": "2026-12-28",
+      "title": "Low-voltage-driven electrochemiluminescence imaging biosensor arrays with self-calibration for multi-sample detection of aflatoxin B1. ",
+      "url": "https://europepmc.org/article/MED/43243034"
+    },
+    "doi:10.1177/15353141261517993": {
+      "date": "2026-12-28",
+      "title": "Real-Time Analytical Decision Frameworks for Milk Quality and Dairy Safety: Matrix-Aware Integration of Electrochemical Sensing, Microfluidics, and Foodomics.",
+      "url": "https://europepmc.org/article/MED/43242383"
+    },
+    "doi:10.1016/j.jare.2026.12.021": {
+      "date": "2026-12-28",
+      "title": "Development of a 3D-printed poly-L-lysine/microporous carbon/graphene-based electrochemical biosensor for microRNA detection: analytical validation using miR-499 for detection of Duchenne muscular dystrophy female carriers.",
+      "url": "https://europepmc.org/article/MED/43241903"
+    },
+    "doi:10.1369/00221554261507131": {
+      "date": "2026-12-28",
+      "title": "From Cell Repopulation to Chondrogenesis: A Decellularized Meniscus Biomaterial as a Chondroconductive Scaffold for Cartilage Regeneration.",
+      "url": "https://europepmc.org/article/MED/43237397"
+    },
+    "doi:10.1002/marc.70501": {
+      "date": "2026-12-28",
+      "title": "Multifunctional Catechol-Modified Chitosan/Mg-Doped Bioglass Nanoparticles Composite Hydrogels for Bone Application.",
+      "url": "https://europepmc.org/article/MED/43237425"
+    },
+    "doi:10.1021/acsbiomaterials.6c01953": {
+      "date": "2026-12-28",
+      "title": "Bioinks Formed by the Self-Assembly of Acetylated Chitosan via a pH-Assisted Mechanism.",
+      "url": "https://europepmc.org/article/MED/43237247"
+    },
+    "doi:10.21203/rs.3.rs-11951972/v1": {
+      "date": "2026-12-28",
+      "title": "Catalytically Functionalized Bioceramic Scaffolds for Glucose Depletion and Redox Regulation in Diabetic Bone Regeneration",
+      "url": "https://europepmc.org/article/PPR/PPR1402555"
+    },
+    "doi:10.1021/acs.nanolett.6c05361": {
+      "date": "2026-12-28",
+      "title": "Multiscale Microrheology Reveals Mechanical Incompatibility between a Neural Scaffold and Spinal Cord Tissue.",
+      "url": "https://europepmc.org/article/MED/43241620"
     }
   },
   "issues": [
@@ -237,7 +282,8 @@
     "2026-11-30",
     "2026-12-07",
     "2026-12-14",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-28"
   ],
   "opportunities": {},
   "titles": {
@@ -286,6 +332,15 @@
     "hydrogel delivery of aza glycine stabilized type iii collagen enhances wound healing in diabetic mice": "2026-12-21",
     "influence of graphene oxide on the network architecture and properties of hydrogels prepared by pet raft polymerization": "2026-12-21",
     "development of paam 1dl hybrid hydrogels with improved mechanical properties and photocatalytic efficiency for methylene blue removal": "2026-12-21",
-    "salvia spinosa poly acrylic acid composite hydrogels as bifunctional platforms fixed bed cd ii adsorption kinetics and antifouling mixed matrix membrane filtration": "2026-12-21"
+    "salvia spinosa poly acrylic acid composite hydrogels as bifunctional platforms fixed bed cd ii adsorption kinetics and antifouling mixed matrix membrane filtration": "2026-12-21",
+    "ai assisted zns cus nanostructured biosensors for early lung cancer biomarker detection material design multimodal sensing and translational perspectives": "2026-12-28",
+    "low voltage driven electrochemiluminescence imaging biosensor arrays with self calibration for multi sample detection of aflatoxin b1": "2026-12-28",
+    "real time analytical decision frameworks for milk quality and dairy safety matrix aware integration of electrochemical sensing microfluidics and foodomics": "2026-12-28",
+    "development of a 3d printed poly l lysine microporous carbon graphene based electrochemical biosensor for microrna detection analytical validation using mir 499 for detection of duchenne muscular dystrophy female carriers": "2026-12-28",
+    "from cell repopulation to chondrogenesis a decellularized meniscus biomaterial as a chondroconductive scaffold for cartilage regeneration": "2026-12-28",
+    "multifunctional catechol modified chitosan mg doped bioglass nanoparticles composite hydrogels for bone application": "2026-12-28",
+    "bioinks formed by the self assembly of acetylated chitosan via a ph assisted mechanism": "2026-12-28",
+    "catalytically functionalized bioceramic scaffolds for glucose depletion and redox regulation in diabetic bone regeneration": "2026-12-28",
+    "multiscale microrheology reveals mechanical incompatibility between a neural scaffold and spinal cord tissue": "2026-12-28"
   }
 }
