@@ -1,0 +1,22 @@
+{
+  "2027-01-01": [
+    {
+      "pmid": "43241370",
+      "published": "2026-12-24",
+      "topic": "Skin repair",
+      "headline": "Skin cells in a cellulose dressing help rat wounds close sooner",
+      "summary": "Researchers compared cellulose dressings with and without added skin cells on deep skin wounds in rats. Wounds with the added cells had shrunk more by day three, but by day 14 the two groups had similar wound contraction and new skin thickness.",
+      "journal": "ACS Biomaterials Science & Engineering",
+      "image": "skin-culture"
+    },
+    {
+      "pmid": "43240730",
+      "published": "2026-12-24",
+      "topic": "Dental imaging",
+      "headline": "A light scan spots tiny gaps beside fillings in extracted teeth",
+      "summary": "Researchers made millimetre-wide defects beside fillings in 20 extracted teeth and left 20 others intact. The light scans identified all 20 defects and all 20 intact teeth, while X-rays missed three defects, a difference too small to establish which test performed better.",
+      "journal": "Photodiagnosis and Photodynamic Therapy",
+      "image": "image-segmentation"
+    }
+  ]
+}
