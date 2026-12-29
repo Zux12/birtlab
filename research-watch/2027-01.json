@@ -18,5 +18,25 @@
       "journal": "Photodiagnosis and Photodynamic Therapy",
       "image": "image-segmentation"
     }
+  ],
+  "2027-01-02": [
+    {
+      "pmid": "43234256",
+      "published": "2026-12-23",
+      "topic": "Corneal bioprinting",
+      "headline": "Corneal cells keep their identity in a gel set with vitamin B2 and light",
+      "summary": "Researchers printed droplets of gelatin-based ink containing human corneal cells, then used vitamin B2, an amino acid and low-intensity ultraviolet light to set the gel. After ten days in the lab, the cells were still alive, had spread out within the gel and retained traits of corneal cells.",
+      "journal": "Acta Biomaterialia",
+      "image": "printed-layers"
+    },
+    {
+      "pmid": "43241620",
+      "published": "2026-12-25",
+      "topic": "Neural tissue mechanics",
+      "headline": "A spinal cord scaffold matches tissue stiffness but yields differently under pressure",
+      "summary": "In lab tests, researchers pressed a microscopic probe into a stem-cell scaffold and into rat spinal cord tissue. Both had similar overall stiffness, but under sustained pressure the scaffold kept deforming, revealing a difference the stiffness measurement missed.",
+      "journal": "Nano Letters",
+      "image": "scaffold-volume"
+    }
   ]
 }
