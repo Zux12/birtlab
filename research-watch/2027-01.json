@@ -38,5 +38,32 @@
       "journal": "Nano Letters",
       "image": "scaffold-volume"
     }
+  ],
+  "2027-01-03": [
+    {
+      "pmid": "43225105",
+      "published": "2026-12-10",
+      "topic": "Intestine on a chip",
+      "headline": "Three regions of the mouse gut grow side by side on a chip",
+      "summary": "Researchers grew miniature tissues from three parts of one mouse’s intestine in separate chambers fed by the same circulating fluid. Over five days, the tissues expanded more than those grown in still fluid and kept features of their original gut regions.",
+      "journal": "Materials Today Bio",
+      "figure": {
+        "alt": "Fluorescence micrograph of a branching cluster of mouse small-intestine tissue grown on the chip. Green marks living cells.",
+        "credit": "Dong et al., 2026, Figure 3j (cropped to the duodenum under perfusion).",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889626/figure/fig3/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "image": "chip-flow"
+    },
+    {
+      "pmid": "43237397",
+      "published": "2026-12-24",
+      "topic": "Cartilage tissue engineering",
+      "headline": "Human stem cells grow through channels in pig knee cartilage",
+      "summary": "Researchers removed cells and elastic fibres from pig meniscus tissue, leaving channels that human bone marrow stem cells could fill. In the lab, cells spread through the scaffold and showed signs of becoming cartilage-forming cells when given growth signals.",
+      "journal": "Journal of Histochemistry & Cytochemistry",
+      "image": "cartilage-layers"
+    }
   ]
 }
