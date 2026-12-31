@@ -65,5 +65,25 @@
       "journal": "Journal of Histochemistry & Cytochemistry",
       "image": "cartilage-layers"
     }
+  ],
+  "2027-01-04": [
+    {
+      "pmid": "43219558",
+      "published": "2026-12-12",
+      "topic": "Cardiac tissue engineering",
+      "headline": "Dots on a culture plate guide stem cells into even-sized clusters",
+      "summary": "Human stem cells gathered into clusters of similar size on tiny adhesive dots, whether researchers tended the plates by hand or used an automated system. After the team guided the cells to form heart muscle, about half the clusters began beating on their own.",
+      "journal": "Regenerative Therapy",
+      "image": "cell-tracking"
+    },
+    {
+      "pmid": "43229780",
+      "published": "2026-12-23",
+      "topic": "Oral tissue repair",
+      "headline": "An artificial scab helps mouth ulcers close faster in rats",
+      "summary": "Researchers covered mouth ulcers in rats with a gelatin dressing containing tiny sacs made from platelet membranes. The treated ulcers closed faster than those in the control groups, and more of the mouth lining grew back.",
+      "journal": "Journal of Materials Chemistry B",
+      "image": "hydrogel-dressing"
+    }
   ]
 }
