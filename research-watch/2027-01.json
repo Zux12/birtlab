@@ -85,5 +85,25 @@
       "journal": "Journal of Materials Chemistry B",
       "image": "hydrogel-dressing"
     }
+  ],
+  "2027-01-05": [
+    {
+      "pmid": "43229445",
+      "published": "2026-12-22",
+      "topic": "Bioprinting automation",
+      "headline": "A robotic arm mixes bioink that prints as well as hand-mixed ink",
+      "summary": "Researchers fitted a robotic arm with interchangeable tools to prepare a gelatin-based ink for a bioprinter. In lab tests, the robot’s ink flowed and printed much like batches prepared by hand.",
+      "journal": "Tissue Engineering Part C: Methods",
+      "image": "print-nozzle"
+    },
+    {
+      "pmid": "43225509",
+      "published": "2026-12-16",
+      "topic": "Coronary artery imaging",
+      "headline": "Scans inside heart arteries show two common forms of plaque damage",
+      "summary": "At a North Indian hospital, researchers used a light-based probe to examine the artery plaques behind acute coronary syndromes in 65 women. Scans showed a tear in the plaque’s covering in 43% of cases and surface erosion in 31%.",
+      "journal": "European Heart Journal – Imaging Methods and Practice",
+      "image": "tissue-volume"
+    }
   ]
 }
