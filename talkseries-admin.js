@@ -7,7 +7,7 @@ const msg=(text,error=false)=>{const box=$('message');box.textContent=text;box.c
 const authView=on=>{$('login-panel').hidden=on;$('dashboard').hidden=!on;$('logout').hidden=!on;};
 function lock(on){busy=on;document.querySelectorAll('button').forEach(b=>b.disabled=on);}
 function resetEventForm(){HTMLFormElement.prototype.reset.call($('event'));}
-function clearSession(){token=null;expiry=0;authView(false);$('password').value='';$('sessions').replaceChildren();$('count').textContent='';clearForm();clearSpeakerView();clearSponsorView();}
+function clearSession(){token=null;expiry=0;authView(false);$('password').value='';$('sessions').replaceChildren();$('count').textContent='';clearForm();clearSpeakerView();clearSponsorView();clearParticipantView();}
 async function request(path,method='GET',body,auth=true){
  if(auth&&(!token||Date.now()>=expiry)){clearSession();throw Error('Session expired. Please sign in again.');}
  const headers={Accept:'application/json'};if(auth)headers.Authorization='Bearer '+token;if(body!==undefined)headers['Content-Type']='application/json';
@@ -42,7 +42,7 @@ $('refresh').addEventListener('click',()=>run(load));$('new').addEventListener('
 $('event').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const input={year:Number($('year').value),sessionNumber:Number($('session-number').value),title:$('title').value,description:$('description').value,startsAt:$('start').value+':00+08:00',mainSpeaker:speakerInput(),teamsJoinUrl:$('teams-url').value,sponsorSlots:sponsorsInput()};if($('registration-time').value)input.registrationOpensAt=$('registration-time').value+':00+08:00';if(edit?.linkedSponsors)delete input.sponsorSlots;const updating=!!edit;await request(updating?'/events/'+edit.year+'/'+edit.number:'/events',updating?'PUT':'POST',input);clearForm();await load();msg('Draft saved. Registration remains closed.');});});
 let directoryRows=[],applicationRows=[];
 function setSpeakerReadOnly(on){for(const id of ['speaker-name','speaker-affiliation','speaker-designation','speaker-bio'])$(id).readOnly=on;}
-function showModule(name){for(const key of ['events','speakers','sponsors']){const view={events:'events-view',speakers:'speaker-view',sponsors:'sponsor-view'}[key];$(view).hidden=name!==key;const b=$('view-'+key);b.className=name===key?'':'secondary';b.setAttribute('aria-pressed',String(name===key));}}
+function showModule(name){for(const key of ['events','speakers','sponsors','participants']){const view={events:'events-view',speakers:'speaker-view',sponsors:'sponsor-view',participants:'participant-view'}[key];$(view).hidden=name!==key;const b=$('view-'+key);b.className=name===key?'':'secondary';b.setAttribute('aria-pressed',String(name===key));}}
 function setSponsorReadOnly(on){for(const n of [1,2]){for(const k of ['organization','speaker','title'])$('sponsor-'+n+'-'+k).readOnly=on;$('sponsor-'+n+'-video').disabled=on;}}
 function clearSpeakerView(){directoryRows=[];applicationRows=[];for(const id of ['directory-list','application-list','speaker-linked'])$(id).replaceChildren();for(const id of ['directory-form','application-form'])HTMLFormElement.prototype.reset.call($(id));$('app-speaker').replaceChildren(new Option('Select speaker',''));showModule('events');}
 function paragraph(text){const p=document.createElement('p');p.textContent=text;p.style.overflowWrap='anywhere';return p;}
@@ -110,7 +110,45 @@ $('view-sponsors').addEventListener('click',()=>run(async()=>{showModule('sponso
 $('sponsor-refresh').addEventListener('click',()=>run(refreshSponsors));
 $('organization-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{await request('/sponsors','POST',formData('organization-form'));HTMLFormElement.prototype.reset.call($('organization-form'));await refreshSponsors();msg('Company recorded privately.');});});
 $('sponsorship-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const {sessions,fee,...fields}=formData('sponsorship-form');const sessionNumbers=sessions.split(',').map(x=>Number(x.trim()));const quoteSen=fee===''?null:Math.round(Number(fee)*100);await request('/sponsorships','POST',{...fields,sessionNumbers,quoteSen});HTMLFormElement.prototype.reset.call($('sponsorship-form'));await refreshSponsors();msg('Sponsorship application recorded privately.');});});
+let peoplePage=1,registrationPage=1,peopleSearch='',registrationFilters={q:'',session:'',status:''};
+function clearParticipantView(){
+ for(const id of ['registration-stats','registration-session-stats','people-list','registration-list'])$(id).replaceChildren();
+ for(const id of ['registration-form','people-search','registration-search'])HTMLFormElement.prototype.reset.call($(id));
+ $('reg-session').replaceChildren(new Option('Select approved session',''));$('registration-filter').replaceChildren(new Option('All sessions',''));
+ for(const id of ['people','registration']){$(id+'-page').textContent='';$(id+'-prev').hidden=true;$(id+'-next').hidden=true;}
+ peoplePage=registrationPage=1;peopleSearch='';registrationFilters={q:'',session:'',status:''};
+}
+function queryString(data){return '?'+new URLSearchParams(data).toString();}
+function pageControls(id,data){$(id+'-page').textContent=data.total+' matching · page '+data.page+' of '+Math.max(1,Math.ceil(data.total/data.pageSize));$(id+'-prev').hidden=data.page<=1;$(id+'-next').hidden=data.page*data.pageSize>=data.total;}
+function populatePerson(p){for(const field of ['fullName','email','country','organization','designation','interests'])$('reg-'+field).value=(field==='email'?p.emailNormalized:p[field])||'';$('reg-privacy').checked=false;$('reg-announcements').checked=false;$('reg-recording').value='pending';$('reg-session').focus();}
+async function loadPeople(){
+ const data=await request('/participants'+queryString({q:peopleSearch,page:peoplePage}));if(!Array.isArray(data.rows))throw Error('Invalid directory response');
+ const list=$('people-list');list.replaceChildren();if(!data.rows.length)list.append(paragraph('No matching participants.'));
+ for(const p of data.rows){const item=entry(p.fullName,[p.emailNormalized,p.country+' · '+p.organization+' · '+p.designation,p.emailVerified?'Email verified':'Email unverified']);item.append(makeButton('Use details',()=>populatePerson(p)));list.append(item);}pageControls('people',data);
+}
+async function loadRegistrations(){
+ const data=await request('/registrations'+queryString({...registrationFilters,page:registrationPage}));if(!Array.isArray(data.rows))throw Error('Invalid registrations response');
+ const list=$('registration-list');list.replaceChildren();if(!data.rows.length)list.append(paragraph('No matching registrations.'));
+ for(const r of data.rows){const p=r.participant,item=entry('Session '+r.sessionNumber+' · '+p.fullName,[r.eventTitle,p.emailNormalized+' · '+p.country,r.status+' · '+(p.emailVerified?'email verified':'email unverified'), 'Recorded: '+formatMYT(r.registeredAt),'Recording consent: '+r.recordingConsent+' · announcements requested: '+(r.announcementsOptIn?'yes':'no')]);if(r.status==='active')item.append(actionButton('Cancel registration',async()=>{if(!confirm('Cancel this registration? No notification will be sent.'))return;await request('/registrations/'+encodeURIComponent(r._id)+'/cancel','POST');await refreshParticipants();msg('Registration cancelled. No email sent.');}));list.append(item);}pageControls('registration',data);
+}
+async function refreshParticipants(){
+ const [events,stats]=await Promise.all([request('/events?year=2027'),request('/registration-stats')]);
+ if(!Array.isArray(events)||!Array.isArray(stats.sessions))throw Error('Invalid registration statistics');
+ const reg=$('reg-session'),sel=reg.value;const eligible=events.filter(e=>['approved','published','live'].includes(e.status)&&Date.parse(e.endsAt)>Date.now());reg.replaceChildren(new Option('Select approved session',''),...eligible.map(e=>new Option('Session '+e.sessionNumber+' — '+e.title,e.sessionNumber)));if(eligible.some(e=>String(e.sessionNumber)===sel))reg.value=sel;
+ const filter=$('registration-filter');filter.replaceChildren(new Option('All sessions',''),...events.map(e=>new Option('Session '+e.sessionNumber+' — '+e.title,e.sessionNumber)));filter.value=registrationFilters.session;
+ $('registration-stats').replaceChildren(paragraph(stats.participants+' unique participants · '+stats.active+' active registrations · '+stats.cancelled+' cancelled registrations'));
+ $('registration-session-stats').replaceChildren(...stats.sessions.map(e=>paragraph('Session '+e.sessionNumber+' — '+e.title+': '+e.active+' active, '+e.cancelled+' cancelled')));
+ await Promise.all([loadPeople(),loadRegistrations()]);
+}
+$('view-participants').addEventListener('click',()=>run(async()=>{showModule('participants');await refreshParticipants();}));
+$('participant-refresh').addEventListener('click',()=>run(refreshParticipants));
+$('people-search').addEventListener('submit',e=>{e.preventDefault();run(async()=>{peopleSearch=$('people-q').value;peoplePage=1;await loadPeople();});});
+$('registration-search').addEventListener('submit',e=>{e.preventDefault();run(async()=>{registrationFilters={q:$('registration-q').value,session:$('registration-filter').value,status:$('registration-status').value};registrationPage=1;await loadRegistrations();});});
+for(const [id,delta] of [['prev',-1],['next',1]]){$('people-'+id).addEventListener('click',()=>run(async()=>{peoplePage=Math.max(1,peoplePage+delta);await loadPeople();}));$('registration-'+id).addEventListener('click',()=>run(async()=>{registrationPage=Math.max(1,registrationPage+delta);await loadRegistrations();}));}
+$('registration-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const data=formData('registration-form');data.sessionNumber=Number(data.sessionNumber);data.privacyConsent=$('reg-privacy').checked;data.announcementsOptIn=$('reg-announcements').checked;await request('/registrations','POST',data);HTMLFormElement.prototype.reset.call($('registration-form'));peoplePage=registrationPage=1;await refreshParticipants();msg('Registration recorded privately. Email verification and notifications remain disabled.');});});
+$('registration-export').addEventListener('click',()=>run(async()=>{if(!confirm('Download matching private participant data for authorized administration?'))return;const data=await request('/registration-export'+queryString(registrationFilters));if(typeof data.csv!=='string')throw Error('Invalid CSV response');const url=URL.createObjectURL(new Blob([data.csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='birtlab-talkseries-2027-registrations.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg(data.count+' matching registration records prepared for download.');}));
 window.addEventListener('pagehide',()=>{token=null;expiry=0;});
 window.addEventListener('pageshow',e=>{if(e.persisted){clearSession();msg('Sign in again to continue.');}});
+
 
 
