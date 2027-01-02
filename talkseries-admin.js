@@ -7,7 +7,7 @@ const msg=(text,error=false)=>{const box=$('message');box.textContent=text;box.c
 const authView=on=>{$('login-panel').hidden=on;$('dashboard').hidden=!on;$('logout').hidden=!on;};
 function lock(on){busy=on;document.querySelectorAll('button').forEach(b=>b.disabled=on);}
 function resetEventForm(){HTMLFormElement.prototype.reset.call($('event'));}
-function clearSession(){token=null;expiry=0;authView(false);$('password').value='';$('sessions').replaceChildren();$('count').textContent='';clearForm();}
+function clearSession(){token=null;expiry=0;authView(false);$('password').value='';$('sessions').replaceChildren();$('count').textContent='';clearForm();clearSpeakerView();}
 async function request(path,method='GET',body,auth=true){
  if(auth&&(!token||Date.now()>=expiry)){clearSession();throw Error('Session expired. Please sign in again.');}
  const headers={Accept:'application/json'};if(auth)headers.Authorization='Bearer '+token;if(body!==undefined)headers['Content-Type']='application/json';
@@ -19,7 +19,7 @@ async function request(path,method='GET',body,auth=true){
 }
 const formatMYT=value=>new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
 function localInput(value){if(!value)return '';const d=new Date(value);return Number.isFinite(+d)?new Date(+d+8*3600000).toISOString().slice(0,16):'';}
-function clearForm(){edit=null;resetEventForm();$('session-number').disabled=false;$('edit-title').textContent='New session';}
+function clearForm(){edit=null;setSpeakerReadOnly(false);resetEventForm();$('session-number').disabled=false;$('edit-title').textContent='New session';}
 function speakerInput(){return {name:$('speaker-name').value,affiliation:$('speaker-affiliation').value,designation:$('speaker-designation').value,bio:$('speaker-bio').value};}
 function sponsorsInput(){return [1,2].map(slot=>({slot,organization:$('sponsor-'+slot+'-organization').value,speakerName:$('sponsor-'+slot+'-speaker').value,talkTitle:$('sponsor-'+slot+'-title').value,videoType:$('sponsor-'+slot+'-video').value}));}
 function fillDetails(row){
@@ -27,7 +27,7 @@ function fillDetails(row){
  $('teams-url').value=row.teamsJoinUrl||'';
  for(const slot of [1,2]){const s=(row.sponsorSlots||[]).find(x=>x.slot===slot)||{};$('sponsor-'+slot+'-organization').value=s.organization||'';$('sponsor-'+slot+'-speaker').value=s.speakerName||'';$('sponsor-'+slot+'-title').value=s.talkTitle||'';$('sponsor-'+slot+'-video').value=s.videoType||'none';}
 }
-function selectDraft(row){edit={year:row.year,number:row.sessionNumber};$('session-number').value=row.sessionNumber;$('session-number').disabled=true;$('title').value=row.title;$('description').value=row.description||'';$('start').value=localInput(row.startsAt);$('registration-time').value=localInput(row.registrationOpensAt);fillDetails(row);$('edit-title').textContent='Edit session '+row.sessionNumber;$('title').focus();}
+function selectDraft(row){edit={year:row.year,number:row.sessionNumber};$('session-number').value=row.sessionNumber;$('session-number').disabled=true;$('title').value=row.title;$('description').value=row.description||'';$('start').value=localInput(row.startsAt);$('registration-time').value=localInput(row.registrationOpensAt);fillDetails(row);setSpeakerReadOnly(!!row.speakerApplicationId);$('edit-title').textContent='Edit session '+row.sessionNumber;$('title').focus();}
 function makeButton(text,fn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.addEventListener('click',fn);return b;}
 function render(rows){if(!Array.isArray(rows))throw Error('Invalid session response.');const parent=$('sessions');parent.replaceChildren();$('count').textContent=rows.length+' / 12';
  if(!rows.length){const p=document.createElement('p');p.textContent='No sessions have been created.';parent.append(p);return;}
@@ -36,9 +36,48 @@ function render(rows){if(!Array.isArray(rows))throw Error('Invalid session respo
 async function load(){render(await request('/events?year='+encodeURIComponent($('year').value)));}
 async function run(fn){if(busy)return;lock(true);msg('');try{await fn();}catch(e){msg(e.message||'Request failed.',true);}finally{lock(false);}}
 async function transition(row,action){if(!confirm(action==='approve'?'Approve this draft? It will remain private.':'Reopen this approved session for editing?'))return;await run(async()=>{await request('/events/'+row.year+'/'+row.sessionNumber+'/'+action,'POST');clearForm();await load();msg('Session '+(action==='approve'?'approved.':'reopened.'));});}
-$('login').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const password=$('password').value;$('password').value='';try{const data=await request('/login','POST',{password},false);if(!/^[a-f0-9]{64}$/.test(data.token)||!Number.isFinite(Date.parse(data.expiresAt))||Date.parse(data.expiresAt)<=Date.now())throw Error('Invalid sign-in response.');token=data.token;expiry=Date.parse(data.expiresAt);authView(true);await load();}catch(e){clearSession();throw e;}});});
+$('login').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const password=$('password').value;$('password').value='';try{const data=await request('/login','POST',{password},false);if(!/^[a-f0-9]{64}$/.test(data.token)||!Number.isFinite(Date.parse(data.expiresAt))||Date.parse(data.expiresAt)<=Date.now())throw Error('Invalid sign-in response.');token=data.token;expiry=Date.parse(data.expiresAt);authView(true);showModule('events');await load();}catch(e){clearSession();throw e;}});});
 $('logout').addEventListener('click',()=>run(async()=>{try{await request('/logout','POST');msg('Signed out.');}catch(e){msg('Signed out locally; server session could not be revoked.',true);}finally{clearSession();}}));
 $('refresh').addEventListener('click',()=>run(load));$('new').addEventListener('click',clearForm);$('reset').addEventListener('click',clearForm);
 $('event').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const input={year:Number($('year').value),sessionNumber:Number($('session-number').value),title:$('title').value,description:$('description').value,startsAt:$('start').value+':00+08:00',mainSpeaker:speakerInput(),teamsJoinUrl:$('teams-url').value,sponsorSlots:sponsorsInput()};if($('registration-time').value)input.registrationOpensAt=$('registration-time').value+':00+08:00';const updating=!!edit;await request(updating?'/events/'+edit.year+'/'+edit.number:'/events',updating?'PUT':'POST',input);clearForm();await load();msg('Draft saved. Registration remains closed.');});});
+let directoryRows=[],applicationRows=[];
+function setSpeakerReadOnly(on){for(const id of ['speaker-name','speaker-affiliation','speaker-designation','speaker-bio'])$(id).readOnly=on;}
+function showModule(name){const speakers=name==='speakers';$('events-view').hidden=speakers;$('speaker-view').hidden=!speakers;for(const key of ['events','speakers']){const b=$('view-'+key);b.className=name===key?'':'secondary';b.setAttribute('aria-pressed',String(name===key));}}
+function clearSpeakerView(){directoryRows=[];applicationRows=[];for(const id of ['directory-list','application-list','speaker-linked'])$(id).replaceChildren();for(const id of ['directory-form','application-form'])HTMLFormElement.prototype.reset.call($(id));$('app-speaker').replaceChildren(new Option('Select speaker',''));showModule('events');}
+function paragraph(text){const p=document.createElement('p');p.textContent=text;p.style.overflowWrap='anywhere';return p;}
+function entry(title,lines){const item=document.createElement('article');item.className='session';const h=document.createElement('h3');h.textContent=title;item.append(h,...lines.map(paragraph));return item;}
+function formData(id){return Object.fromEntries(new FormData($(id)).entries());}
+function actionButton(text,fn){return makeButton(text,()=>run(fn));}
+async function refreshSpeakers(){
+ const [directory,applications,events]=await Promise.all([request('/speakers'),request('/speaker-applications'),request('/events?year=2027')]);
+ if(![directory,applications,events].every(Array.isArray))throw Error('Invalid speaker management response.');
+ directoryRows=directory;applicationRows=applications;
+ const select=$('app-speaker'),selected=select.value;select.replaceChildren(new Option('Select speaker',''),...directory.map(s=>new Option(s.name+' — '+s.institution,s._id)));if(directory.some(s=>s._id===selected))select.value=selected;
+ const list=$('directory-list');list.replaceChildren();
+ if(!directory.length)list.append(paragraph('No speakers recorded.'));
+ for(const s of directory){const item=entry(s.name,[s.designation+' · '+s.institution,s.country,s.email,s.bio].filter(Boolean));const profiles=Object.entries({Photo:s.photoUrl,CV:s.cvUrl,ORCID:s.orcidUrl,Scopus:s.scopusUrl,'Google Scholar':s.scholarUrl,LinkedIn:s.linkedinUrl}).filter(([,v])=>v);if(profiles.length){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Profile links (private)';details.append(summary,...profiles.map(([k,v])=>paragraph(k+': '+v)));item.append(details);}list.append(item);}
+ const apps=$('application-list');apps.replaceChildren();
+ if(!applications.length)apps.append(paragraph('No applications recorded.'));
+ const drafts=events.filter(e=>e.status==='draft'&&!e.speakerApplicationId);
+ for(const a of applications){
+  const item=entry(a.title,[a.speakerName+' · '+a.source.replace('_',' '),a.status+' · '+a.invitationState.replaceAll('_',' '),'Preferred month: '+(a.preferredMonth||'Flexible'),'Recording: '+a.recordingConsent+' · publication: '+a.publicationConsent]);
+  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Abstract, disclosure and notes';details.append(summary,paragraph(a.abstract),paragraph('Conflict: '+a.conflictDisclosure));if(a.reviewNote)details.append(paragraph('Review: '+a.reviewNote));if(a.invitationNote)details.append(paragraph('Invitation: '+a.invitationNote));item.append(details);
+  const actions=document.createElement('div');actions.className='actions';
+  const base='/speaker-applications/'+encodeURIComponent(a._id);
+  if(a.status==='pending')for(const [decision,label] of [['approved','Approve'],['rejected','Reject']])actions.append(actionButton(label,async()=>{const note=prompt(label+' application? Enter a review note (optional).','');if(note===null)return;await request(base+'/review','POST',{decision,note});await refreshSpeakers();msg('Manual review recorded. Nothing published.');}));
+  if(a.invitationState==='draft_prepared')for(const [response,label] of [['accepted','Record acceptance'],['declined','Record decline']])actions.append(actionButton(label,async()=>{const note=prompt('Record an actual manually received response. No invitation will be sent. Optional note:','');if(note===null)return;await request(base+'/invitation','POST',{response,note});await refreshSpeakers();msg('Manual response recorded.');}));
+  if(a.status==='approved'&&(a.source!=='invited'||a.invitationState==='accepted')&&drafts.length){const sel=document.createElement('select');sel.setAttribute('aria-label','Draft session for '+a.title);sel.append(...drafts.map(e=>new Option('Session '+e.sessionNumber+' — '+e.title,e.sessionNumber)));actions.append(sel,actionButton('Assign speaker',async()=>{if(!confirm('Assign this speaker to the selected private draft? Existing unlinked speaker text will be replaced.'))return;await request(base+'/assign','POST',{sessionNumber:Number(sel.value)});clearForm();await refreshSpeakers();msg('Speaker assigned to private draft. Talk title and schedule unchanged.');}));}
+  item.append(actions);apps.append(item);
+ }
+ const linked=$('speaker-linked');linked.replaceChildren();const rows=events.filter(e=>e.speakerApplicationId);
+ if(!rows.length)linked.append(paragraph('No linked sessions.'));
+ for(const row of rows){const item=entry('Session '+row.sessionNumber+' — '+row.title,[row.mainSpeaker?.name||'Speaker',row.status]);if(row.status==='draft')item.append(actionButton('Remove assignment',async()=>{if(!confirm('Remove the linked speaker from this private draft?'))return;await request('/speaker-detach','POST',{sessionNumber:row.sessionNumber});clearForm();await refreshSpeakers();msg('Speaker assignment removed.');}));linked.append(item);}
+}
+$('view-events').addEventListener('click',()=>run(async()=>{showModule('events');await load();}));
+$('view-speakers').addEventListener('click',()=>run(async()=>{showModule('speakers');await refreshSpeakers();}));
+$('speaker-refresh').addEventListener('click',()=>run(refreshSpeakers));
+$('directory-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{await request('/speakers','POST',formData('directory-form'));HTMLFormElement.prototype.reset.call($('directory-form'));await refreshSpeakers();msg('Speaker added privately.');});});
+$('application-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{await request('/speaker-applications','POST',formData('application-form'));HTMLFormElement.prototype.reset.call($('application-form'));await refreshSpeakers();msg('Application recorded privately. No invitation sent.');});});
 window.addEventListener('pagehide',()=>{token=null;expiry=0;});
 window.addEventListener('pageshow',e=>{if(e.persisted){clearSession();msg('Sign in again to continue.');}});
+
