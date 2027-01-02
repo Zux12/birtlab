@@ -87,3 +87,10 @@ Microsoft references: https://support.microsoft.com/en-us/teams/meetings/manage-
 - [ ] 16 Explicit administrator launch approval, strong password, real registration/communications authorised and monitoring ready.
 
 **Next action:** clear 1b before any database or hosting mutation. Design and source implementation may proceed only with fail-closed production guards, without exposing new public registration or sending mail. This tracker intentionally omits all passwords, keys, connection strings, private participant data and sensitive infrastructure identifiers.
+
+## Phase 1B / Phase 2 source preparation — 2 January 2027
+- Rechecked the Atlas inventory; exact deployed MTERMS database/cluster remains unverified. Heroku dashboard still requires login. Do not select a database based on name alone.
+- Added an inert, isolated foundation in the MTERMS backend source branch `birt-talkseries-foundation`: https://github.com/Zux12/Mterms2026/tree/birt-talkseries-foundation/server/birt/talkseries . Source branch only; no additional environment, no merge, no deploy, no app route mount.
+- Implemented fixed database namespace and allowlisted collections, explicit enablement and verified-client check, default-off registration/email/payment/automation, agreed 90-minute agenda, registration timing, public event field allowlist without participant counts, attendance interval reconciliation, and eligibility rules.
+- Executed seven local unit tests with synthetic data and an injected fake client; all passed. No local or remote database or application environment was created.
+- Still pending: authenticated Heroku access, verified Atlas target, backup/recovery, scoped credentials, exact schema/index migration, admin authentication, API mount and end-to-end production verification. Phase 2 is started at source-preparation level only, not complete. No messages, payments, registration or live database writes performed.
