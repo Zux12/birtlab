@@ -1,12 +1,13 @@
 'use strict';
-// Source-only until the matching server route is mounted and verified.
+// Private production dashboard; public actions remain disabled server-side.
 const API='https://mterm2026-559f9bf571b5.herokuapp.com/api/birt/talkseries/admin';
 const $=id=>document.getElementById(id);
 let token=null, expiry=0, edit=null, busy=false;
 const msg=(text,error=false)=>{const box=$('message');box.textContent=text;box.className=error?'status bad':'status';box.hidden=!text;};
 const authView=on=>{$('login-panel').hidden=on;$('dashboard').hidden=!on;$('logout').hidden=!on;};
 function lock(on){busy=on;document.querySelectorAll('button').forEach(b=>b.disabled=on);}
-function clearSession(){token=null;expiry=0;edit=null;$('password').value='';$('sessions').replaceChildren();$('event').reset();authView(false);}
+function resetEventForm(){HTMLFormElement.prototype.reset.call($('event'));}
+function clearSession(){token=null;expiry=0;authView(false);$('password').value='';$('sessions').replaceChildren();$('count').textContent='';clearForm();}
 async function request(path,method='GET',body,auth=true){
  if(auth&&(!token||Date.now()>=expiry)){clearSession();throw Error('Session expired. Please sign in again.');}
  const headers={Accept:'application/json'};if(auth)headers.Authorization='Bearer '+token;if(body!==undefined)headers['Content-Type']='application/json';
@@ -18,7 +19,7 @@ async function request(path,method='GET',body,auth=true){
 }
 const formatMYT=value=>new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
 function localInput(value){if(!value)return '';const d=new Date(value);return Number.isFinite(+d)?new Date(+d+8*3600000).toISOString().slice(0,16):'';}
-function clearForm(){edit=null;$('event').reset();$('session-number').disabled=false;$('edit-title').textContent='New session';}
+function clearForm(){edit=null;resetEventForm();$('session-number').disabled=false;$('edit-title').textContent='New session';}
 function selectDraft(row){edit={year:row.year,number:row.sessionNumber};$('session-number').value=row.sessionNumber;$('session-number').disabled=true;$('title').value=row.title;$('description').value=row.description||'';$('start').value=localInput(row.startsAt);$('registration-time').value=localInput(row.registrationOpensAt);$('edit-title').textContent='Edit session '+row.sessionNumber;$('title').focus();}
 function makeButton(text,fn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.addEventListener('click',fn);return b;}
 function render(rows){if(!Array.isArray(rows))throw Error('Invalid session response.');const parent=$('sessions');parent.replaceChildren();$('count').textContent=rows.length+' / 12';
