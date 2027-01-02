@@ -105,5 +105,25 @@
       "journal": "European Heart Journal – Imaging Methods and Practice",
       "image": "tissue-volume"
     }
+  ],
+  "2027-01-06": [
+    {
+      "pmid": "43219489",
+      "published": "2026-12-09",
+      "topic": "Spinal cord repair",
+      "headline": "A scaffold carrying engineered cells reduces spinal cord scarring in mice",
+      "summary": "Researchers implanted a scaffold modelled on newborn spinal cord tissue into adult mice with a severed spinal cord. Mice given scaffolds carrying cells engineered to limit scarring grew more nerve fibres into the injury and regained more hind-leg movement than controls.",
+      "journal": "Bioactive Materials",
+      "image": "scaffold-volume"
+    },
+    {
+      "pmid": "43212084",
+      "published": "2026-12-18",
+      "topic": "Retinal imaging",
+      "headline": "Two eye scanners give different thickness readings for the same retina",
+      "summary": "Researchers scanned 645 eyes with two devices at a UK clinic studying diabetic eye swelling. One scanner measured the central retina 34 micrometres thicker on average, but a conversion formula brought 98% of predicted thickness readings within 10% of the measured value in this study.",
+      "journal": "British Journal of Ophthalmology",
+      "image": "image-segmentation"
+    }
   ]
 }
