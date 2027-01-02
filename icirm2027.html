@@ -27,6 +27,25 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 #icirm2027-preview .ic-footer-right a { display: inline-block; color: #102840; }
 @media print { .ic-actions,.ic-menu,.ic-nav-links,.ic-footer-right button { display: none !important; } #icirm2027-preview .ic-theme p { display:block; } }
 </style>
+<style>
+/* AI management vision banner */
+#icirm2027-preview .ic-ai-banner{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:35px clamp(22px,5vw,70px) 30px;min-height:210px;background:radial-gradient(ellipse at 13% 25%,#d1ebe6 0%,transparent 46%),radial-gradient(ellipse at 89% 76%,#e5dec5 0%,transparent 39%),linear-gradient(110deg,#f9fcfa,#edf8f5 47%,#faf8ef);border-top:1px solid #cfded8;border-bottom:1px solid #cfded8}
+#icirm2027-preview .ic-ai-banner::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.30;background-image:linear-gradient(#76aaa01e 1px,transparent 1px),linear-gradient(90deg,#76aaa01e 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000)}
+#icirm2027-preview .ic-ai-net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#icirm2027-preview .ic-ai-banner-content{position:relative;max-width:900px;margin-inline:auto}
+#icirm2027-preview .ic-ai-kicker{display:flex;align-items:center;justify-content:center;gap:9px;color:#08776f;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;margin-bottom:12px}
+#icirm2027-preview .ic-ai-kicker::before,#icirm2027-preview .ic-ai-kicker::after{content:"";display:block;width:24px;height:1px;background:#b58a3e}
+#icirm2027-preview .ic-ai-banner h2{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(26px,3.5vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.045em;text-wrap:balance;color:#102840;margin:0 auto;max-width:850px}
+#icirm2027-preview .ic-ai-banner h2 em{font-style:normal;color:#087f7b}
+#icirm2027-preview .ic-ai-tagline{font-size:clamp(13px,1.5vw,18px);font-weight:500;color:#315a59;margin-top:12px;text-wrap:balance}
+#icirm2027-preview .ic-ai-note{font-size:11px;line-height:1.45;color:#526c67;margin-top:12px;text-wrap:balance}
+#icirm2027-preview .ic-ai-toggle{position:absolute;right:14px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:#ffffffb8;color:#3c5c57;border:1px solid #bcd7cf;border-radius:6px;padding:5px 9px;font-size:11px;cursor:pointer}
+#icirm2027-preview .ic-ai-toggle:hover{background:#fff;border-color:#087f7b}
+#icirm2027-preview .ic-ai-toggle-icon{font-weight:700;font-size:10px;line-height:1}
+@media(max-width:720px){#icirm2027-preview .ic-ai-banner{padding:29px 20px 42px;min-height:0}#icirm2027-preview .ic-ai-banner h2{font-size:clamp(25px,6vw,37px)}#icirm2027-preview .ic-ai-tagline{margin-top:10px}#icirm2027-preview .ic-ai-note{font-size:10.5px}#icirm2027-preview .ic-ai-toggle{right:10px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){#icirm2027-preview .ic-ai-toggle{display:none}}
+@media print{#icirm2027-preview .ic-ai-toggle,#icirm2027-preview .ic-ai-net{display:none!important}}
+</style>
 </head>
 <body>
 <a class="ic-skip" href="#icirm-content">Skip to conference content</a>
@@ -283,6 +302,16 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
         <button class="ic-text-action cursor-interaction" type="button" data-go="icirm-about">Discover ICIRM <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
       </div></div>
   </section>
+  <section class="ic-ai-banner" id="icirm-ai-vision" aria-labelledby="ic-ai-heading">
+    <canvas class="ic-ai-net" aria-hidden="true"></canvas>
+    <div class="ic-ai-banner-content">
+      <div class="ic-ai-kicker">ICIRM2027 · AI Management Vision</div>
+      <h2 id="ic-ai-heading">Aiming to become Malaysia’s first <em>100% AI-managed conference</em></h2>
+      <p class="ic-ai-tagline">Human expertise. Artificial intelligence. One extraordinary conference.</p>
+      <p class="ic-ai-note">A planned AI-led approach to conference operations, with human oversight of scientific and ethical decisions.</p>
+    </div>
+    <button class="ic-ai-toggle" type="button" aria-pressed="false" aria-label="Pause banner animation"><span class="ic-ai-toggle-icon" aria-hidden="true">Ⅱ</span><span class="ic-ai-toggle-text">Pause animation</span></button>
+  </section>
   <section id="icirm-countdown" class="ic-countdown ic-wrap" aria-labelledby="ic-countdown-heading" data-countdown="2027-09-01T00:00:00+08:00">
     <div><div class="ic-kicker">The countdown</div><h2 id="ic-countdown-heading">A new chapter awaits.</h2><p class="ic-countdown-date">1 September 2027 · 12:00 AM, Malaysia time</p><p class="ic-countdown-note" id="ic-countdown-status" aria-live="polite">ICIRM2027 exact conference dates will be announced.</p></div>
     <div class="ic-countdown-right"><div class="ic-clock" role="timer" aria-label="Countdown to 1 September 2027, Malaysia time" aria-live="off">
@@ -462,4 +491,48 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 })();
 </script>
 
+
+<script>
+(function(){
+  const banner=document.querySelector('#icirm-ai-vision'),canvas=banner&&banner.querySelector('canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d'),toggle=banner.querySelector('.ic-ai-toggle');
+  if(!ctx){toggle.hidden=true;return;}
+  const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let w=0,h=0,dpr=1,nodes=[],links=[],frame=0,paused=false,visible=true,last=0,time=0;
+  function seedRandom(seed){return function(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+  function build(){
+    w=banner.clientWidth;h=banner.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    const r=seedRandom(20270901),count=w<720?13:25;nodes=[];links=[];
+    for(let side=0;side<2;side++)for(let i=0;i<count;i++){
+      const edge=w<720?.21:.30,l=.035+r()*edge;
+      nodes.push({x:(side?1-l:l)*w,y:(.05+r()*.90)*h,amp:3+r()*7,phase:r()*Math.PI*2,r:1.2+r()*2.8,gold:r()>.76,side:side});
+    }
+    const cutoff=Math.min(126,Math.max(70,w*.10));
+    nodes.forEach((a,i)=>{for(let j=i+1;j<nodes.length;j++){let b=nodes[j],dist=Math.hypot(a.x-b.x,a.y-b.y);if(a.side===b.side&&dist<cutoff&&dist>24)links.push({i,j,dist,p:r(),speed:.09+r()*.16,pulse:r()>.72});}});
+    draw(time);
+  }
+  function draw(t){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!w||!h)return;
+    const pts=nodes.map(n=>({x:n.x+Math.sin(t*.32+n.phase)*n.amp,y:n.y+Math.cos(t*.25+n.phase)*n.amp*.7}));
+    links.forEach(l=>{
+      const a=pts[l.i],b=pts[l.j];ctx.lineWidth=.7;ctx.strokeStyle='rgba(35,127,116,.20)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      if(l.pulse){let q=(t*l.speed+l.p)%1,x=a.x+(b.x-a.x)*q,y=a.y+(b.y-a.y)*q;ctx.fillStyle='rgba(31,153,138,.57)';ctx.beginPath();ctx.arc(x,y,1.8,0,Math.PI*2);ctx.fill();}
+    });
+    pts.forEach((p,i)=>{
+      const n=nodes[i],glow=.45+.23*Math.sin(t*.8+n.phase);ctx.fillStyle=n.gold?'rgba(181,138,62,.15)':'rgba(13,130,118,.11)';ctx.beginPath();ctx.arc(p.x,p.y,n.r+5+glow*3,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=n.gold?'rgba(181,138,62,.69)':'rgba(9,127,115,.65)';ctx.beginPath();ctx.arc(p.x,p.y,n.r*(.87+glow*.24),0,Math.PI*2);ctx.fill();
+    });
+  }
+  function run(ts){frame=0;if(paused||mq.matches||!visible||document.hidden)return;if(last)time+=Math.min((ts-last)/1000,.06);last=ts;draw(time);frame=requestAnimationFrame(run);}
+  function sync(){if(frame){cancelAnimationFrame(frame);frame=0;}last=0;if(!paused&&!mq.matches&&visible&&!document.hidden)frame=requestAnimationFrame(run);else draw(time);}
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play banner animation':'Pause banner animation');toggle.querySelector('.ic-ai-toggle-icon').textContent=paused?'▶':'Ⅱ';toggle.querySelector('.ic-ai-toggle-text').textContent=paused?'Play animation':'Pause animation';sync();});
+  if(typeof ResizeObserver==='function')new ResizeObserver(build).observe(banner);else window.addEventListener('resize',build);
+  if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(banner);
+  document.addEventListener('visibilitychange',sync);if(mq.addEventListener)mq.addEventListener('change',sync);
+  build();sync();
+})();
+</script>
 </body></html>
