@@ -231,3 +231,8 @@ Microsoft references: https://support.microsoft.com/en-us/teams/meetings/manage-
 - Next: private communications and notification management foundation (templates, schedules, queue previews and logs; no send or scheduler activation). 
 
 - Verification follow-up: Pages run #249 cancelled; replacement run #250 succeeded for d8a3caa6 (includes frontend PR #10). Live administrator HTML verified with Finance tab, invoice/payment/expense forms, summary and report control, plus retained Certificates module, all behind hidden dashboard and visible login. Authenticated production financial writes and actual CSV download remain unverified; no actual or dummy financial records created by development.
+
+
+## Central admin navigation — 2 January 2027 (MYT)
+- User approved navigation integration only; Phase 13 remains paused. The existing BIRT Lab homepage footer already links to `experts-admin.html`. Add `Talk Series 2027` beside Log out inside its authenticated dashboard, opening `talkseries-admin.html` in a separate tab with `noopener noreferrer` to preserve the current portal session. Add `Back to Admin Portal` in the Talk Series header on both login and dashboard views.
+- Separate authentication remains unchanged. Both pages' existing script tags and contents are byte-identical; no existing tabs, login/logout handlers, API calls, data, database, hosting, config or other applications changed. No public registration, emails, payments or certificate issuance activated. Production Pages publication and live navigation verification pending.
